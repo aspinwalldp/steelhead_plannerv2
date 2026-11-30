@@ -50,6 +50,12 @@ def render_home():
             st.session_state.page = "planner"
             st.rerun()
 
+    with c3:
+        st.warning("### 🐟 River Intelligence\nWinter steelhead swing locations and spatial references.")
+        if st.button("Open River Intelligence"):
+            st.session_state.page = "river_intelligence"
+            st.rerun()
+
 # --- MAIN ROUTING ---
 if st.session_state.page == "home":
     render_home()
