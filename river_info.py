@@ -4,9 +4,12 @@ from pathlib import Path
 
 
 def render_rivers():
-    map_path = Path(__file__).with_name("rivers_map_enhanced.html")
-    if not map_path.exists():
-        st.error("River map file is missing: rivers_map_enhanced.html")
+    html_path = Path(__file__).with_name("river_info.html")
+    if not html_path.is_file():
+        st.error("River Info interface file is missing.")
         return
-
-    components.html(map_path.read_text(encoding="utf-8"), height=900, scrolling=False)
+    components.html(
+        html_path.read_text(encoding="utf-8"),
+        height=1450,
+        scrolling=True,
+    )
