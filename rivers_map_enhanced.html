@@ -5,12 +5,13 @@ const tbody=document.getElementById('place-rows');
 function renderRows(q=''){const query=q.trim().toLowerCase();tbody.innerHTML='';places.filter(p=>(p.name+' '+p.description+' '+category(p)).toLowerCase().includes(query)).forEach(p=>{const tr=document.createElement('tr');[displayName(p),p.description,category(p),p.lat.toFixed(5)+', '+p.lon.toFixed(5)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});tbody.appendChild(tr)});}
 renderRows();document.getElementById('place-search').addEventListener('input',e=>renderRows(e.target.value));
 
-const map=L.map('map').setView([43.7,-124.1],7);
+const westCoastBounds=L.latLngBounds([[38.3,-125.2],[48.3,-121.8]]);const map=L.map('map',{maxBounds:westCoastBounds,maxBoundsViscosity:1,minZoom:6,maxZoom:18}).setView([43.7,-124.1],7);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
-function displayName(p){return p.name.replace(/^\\d+[a-z]?\\.\\s*/i,'').replace(/\\s*\\/\\s*USGS\\s*\\d+/gi,'').replace(/\\s*\\(Variant\\s*\\/\\s*/gi,' (').replace(/\\s*\\(Variant\\)/gi,'').replace(/\\s{2,}/g,' ').trim()}\nfunction category(p){const n=p.name.toLowerCase();if(/gauge|usgs|station/.test(n))return 'Gauge';if(/hatchery/.test(n))return 'Hatchery';if(/bar|park|launch|access|boat/.test(n))return 'Access';if(/confluence|fork|junction/.test(n))return 'Confluence';return 'River reference'}
+function displayName(p){return p.name.replace(/^\d+[a-z]?\.\s*/i,'').replace(/\s*\/\s*USGS\s*\d+/gi,'').replace(/\s*\(Variant\s*\/\s*/gi,' (').replace(/\s*\(Variant\)/gi,'').replace(/\s{2,}/g,' ').trim()}
+function category(p){const n=p.name.toLowerCase();if(/gauge|usgs|station/.test(n))return 'Gauge';if(/hatchery/.test(n))return 'Hatchery';if(/bar|park|launch|access|boat/.test(n))return 'Access';if(/confluence|fork|junction/.test(n))return 'Confluence';return 'River reference'}
 const colors={Gauge:'#2563eb',Hatchery:'#7c3aed',Access:'#ea580c',Confluence:'#059669','River reference':'#334155'},groups={};
 places.forEach(p=>{const c=category(p);(groups[c]??=L.layerGroup()).addLayer(L.circleMarker([p.lat,p.lon],{radius:c==='Access'?7:6,color:colors[c],fillColor:colors[c],fillOpacity:.85,weight:1}).bindPopup('<b>'+displayName(p)+'</b><br>'+p.description+'<br><small>'+p.lat.toFixed(5)+', '+p.lon.toFixed(5)+'</small>'));});
 Object.values(groups).forEach(g=>g.addTo(map));L.control.layers(null,groups,{collapsed:false}).addTo(map);
 const legend=L.control({position:'bottomright'});legend.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=Object.entries(colors).map(([k,v])=>'<div><span class="dot" style="background:'+v+'"></span>'+k+'</div>').join('');return d};legend.addTo(map);
-if(places.length)map.fitBounds(places.map(p=>[p.lat,p.lon]),{padding:[20,20]});
+if(places.length)map.fitBounds(places.map(p=>[p.lat,p.lon]),{padding:[20,20],maxZoom:7});map.setMaxBounds(westCoastBounds);
 </script></body></html>
