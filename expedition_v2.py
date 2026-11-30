@@ -1,10 +1,10 @@
 import streamlit as st
 
 try:
-    from rivers import render_rivers
+    from river_info import render_rivers
 except ImportError:
     def render_rivers():
-        st.error("Rivers module is unavailable.")
+        st.error("River Info module is unavailable.")
 
 st.set_page_config(layout="wide", page_title="Expedition App V2")
 
@@ -51,9 +51,9 @@ def render_home():
             st.rerun()
 
     with c3:
-        st.warning("### 🐟 Rivers\nWinter steelhead swing locations and spatial references.")
-        if st.button("Open Rivers"):
-            st.session_state.page = "rivers"
+        st.warning("### 🐟 River Info\nWinter steelhead river locations and fishing information.")
+        if st.button("Open River Info"):
+            st.session_state.page = "river_info"
             st.rerun()
 
 # --- MAIN ROUTING ---
@@ -72,7 +72,7 @@ elif st.session_state.page == "planner":
         st.rerun()
     render_planner()
 
-elif st.session_state.page == "rivers":
+elif st.session_state.page == "river_info":
     if st.button("← Home"):
         st.session_state.page = "home"
         st.rerun()
