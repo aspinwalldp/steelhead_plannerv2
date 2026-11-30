@@ -1,5 +1,11 @@
 import streamlit as st
 
+try:
+    from river_intelligence import render_river_intelligence
+except ImportError:
+    def render_river_intelligence():
+        st.error("River Intelligence module is unavailable.")
+
 st.set_page_config(layout="wide", page_title="Expedition App V2")
 
 # --- INITIALIZATION ---
@@ -31,7 +37,7 @@ def render_home():
     st.caption("Enhanced with Async I/O, NOAA Forecasting & JSON Routing")
     st.markdown("---")
     
-    c1, c2 = st.columns(2)
+    c1, c2, c3 = st.columns(3)
     with c1:
         st.info("### 🌊 Coastal Dashboard\nView real-time USGS flows and NOAA forecasts.")
         if st.button("Open Dashboard"):
@@ -59,3 +65,9 @@ elif st.session_state.page == "planner":
         st.session_state.page = "home"
         st.rerun()
     render_planner()
+
+elif st.session_state.page == "river_intelligence":
+    if st.button("← Home"):
+        st.session_state.page = "home"
+        st.rerun()
+    render_river_intelligence()

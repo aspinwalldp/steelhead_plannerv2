@@ -35,7 +35,7 @@ def load_coastal_region_specs():
     # 2. SOUTHERN OREGON COAST
     COASTAL_SOUTH_OR = [
         {"Name": "Chetco", "lat": 42.08, "lon": -124.23, "Gauges": [{"ID": "14400000", "P": "00060", "Source": "USGS"}], "T": "1500-5000 cfs", "Low": 800, "Type": "Flashy", "N": "Fast dropper.", "NOAA_zone": "ORC01", "NWS_ID": "CHTO3", "Familiar": True},
-        {"Name": "Elk River", "lat": 42.74, "lon": -124.45, "Gauges": [{"ID": "14327250", "P": "00065", "Source": "USGS"}], "T": "4.0-6.0 ft", "Low": 3.5, "Type": "Flashy", "N": "Fish factory.", "NOAA_zone": "ORC02", "NWS_ID": "ELKO3"},
+        {"Name": "Elk River", "lat": 42.74, "lon": -124.45, "Gauges": [{"ID": "14327250", "P": "00065", "Source": "USGS"}], "T": "3.0-5.0 ft", "Low": 3.5, "Type": "Flashy", "N": "Fish factory; target range updated to 3-5 ft, verify staff-gauge equivalence.", "NOAA_zone": "ORC02", "NWS_ID": "ELKO3"},
         {"Name": "Sixes", "lat": 42.82, "lon": -124.46, "Gauges": [{"ID": "14327150", "P": "00065", "Source": "USGS"}], "T": "5.0-9.0 ft", "Low": 4.0, "Type": "Flashy", "N": "Muddy banks.", "NOAA_zone": "ORC02"},
         {"Name": "Winchuck", "lat": 42.02, "lon": -124.22, "Gauges": [{"ID": "14400200", "P": "00060", "Source": "USGS"}], "T": "250-900 cfs", "Low": 200, "Type": "Flashy", "N": "Tiny, brushy.", "NOAA_zone": "ORC01"},
         {"Name": "Pistol", "lat": 42.27, "lon": -124.39, "Gauges": [{"ID": "14400000", "P": "00060", "Source": "USGS", "Is_Proxy": True, "Name_Proxy": "Chetco"}], "T": "300-1100 cfs", "Low": 250, "Type": "Flashy", "N": "Proxy: Chetco.", "NOAA_zone": "ORC01"},
