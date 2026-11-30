@@ -3,10 +3,7 @@ import streamlit.components.v1 as components
 from pathlib import Path
 
 def render_river_intelligence():
-    st.title("Winter Steelhead River Intelligence")
-    st.caption("Spatial reference map for winter steelhead fly, spey, and switch fishing.")
-    st.markdown("Winter steelhead river locations, fishing information, flow references, gauges, and access points. Use the map and searchable table to explore the river system.")
-    map_path = Path(__file__).with_name("rivers_map_enhanced.html")
+        map_path = Path(__file__).with_name("rivers_map_enhanced.html")
     if not map_path.exists():
         st.error("River map file is missing: rivers_map_enhanced.html")
         return
