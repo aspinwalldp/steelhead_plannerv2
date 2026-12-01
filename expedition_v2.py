@@ -25,6 +25,13 @@ except ImportError as e:
     st.error(f"Error importing planner_v3: {e}")
     def render_planner(): st.warning("Planner V3 unavailable - check if planner_v3.py exists")
 
+try:
+    from river_info import render_river_info
+except ImportError as e:
+    st.error(f"Error importing River Info: {e}")
+    def render_river_info():
+        st.warning("River Info is unavailable.")
+
 # --- HOME SCREEN ---
 def render_home():
     st.title("🧭 Expedition App v2.0")
