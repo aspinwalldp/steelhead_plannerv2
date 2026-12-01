@@ -149,8 +149,15 @@ def render_rivers():
             line_width_min_pixels=2,
         ))
 
-    if gps_point:
-        center_lat, center_lon, zoom = gps_point["lat"], gps_point["lon"], 7
+    map_focus = st.radio(
+        "Map focus",
+        ["Selected river", "My GPS position"],
+        horizontal=True,
+        disabled=gps_point is None,
+        key="river_info_map_focus",
+    )
+    if map_focus == "My GPS position" and gps_point:
+        center_lat, center_lon, zoom = gps_point["lat"], gps_point["lon"], 12
     else:
         center_lon, center_lat = selected_coords
         zoom = 8
