@@ -54,6 +54,10 @@ def render_home():
 # --- MAIN ROUTING ---
 if st.session_state.page == "home":
     render_home()
+    st.info("### 🗺️ River Info\nSearch the coastal river registry, explore its reference map, and inspect gauge and flow-target metadata.")
+    if st.button("Open River Info", key="open_river_info"):
+        st.session_state.page = "river_info"
+        st.rerun()
 
 elif st.session_state.page == "dashboard":
     if st.button("← Home"):
