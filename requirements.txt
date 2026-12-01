@@ -4,3 +4,4 @@ numpy
 aiohttp
 pydeck
 requests
+streamlit-geolocation==0.0.10
