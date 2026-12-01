@@ -61,6 +61,12 @@ elif st.session_state.page == "dashboard":
         st.rerun()
     render_coastal_dashboard()
 
+elif st.session_state.page == "river_info":
+    if st.button("← Home"):
+        st.session_state.page = "home"
+        st.rerun()
+    render_river_info()
+
 elif st.session_state.page == "planner":
     if st.button("← Home"):
         st.session_state.page = "home"
