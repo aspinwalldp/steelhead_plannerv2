@@ -34,7 +34,7 @@ except ImportError as e:
 # --- HOME SCREEN ---
 def render_home():
     st.title("🧭 Expedition App v2.0")
-    st.caption("Test build · River Info interactive explorer restored · 30 Nov 2026")
+    st.caption("Test build · River Info map, search, river profiles, and GPS · 1 Dec 2026")
     st.markdown("---")
     
     c1, c2, c3 = st.columns(3)
