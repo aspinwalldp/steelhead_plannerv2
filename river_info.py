@@ -90,6 +90,8 @@ def render_rivers():
         return
 
     options = [item[0] for item in filtered]
+    if st.session_state.get("river_info_selected") not in options:
+        st.session_state["river_info_selected"] = options[0]
     selected_idx = st.selectbox(
         "Selected river / location",
         options,
