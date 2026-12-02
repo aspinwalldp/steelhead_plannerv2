@@ -457,9 +457,9 @@ async def fetch_all_data():
 # Renamed to force cache invalidation
 @st.cache_data(ttl=900, show_spinner=False)
 def get_dashboard_data_v3():
-    loop = asyncio.new_event_loop()
-    asyncio.set_event_loop(loop)
-    return loop.run_until_complete(fetch_all_data())
+    # Use a self-contained event loop so Streamlit reruns do not leave
+    # an open loop attached to the script thread.
+    return asyncio.run(fetch_all_data())
 
 # ============================================================
 # 5. UI RENDERERS
