@@ -313,38 +313,59 @@ def coastal_get_condition(val, spec, trend, hours):
     return "in shape", "#C8E6C9"
 
 def coastal_score(val, spec, trend, series=None):
-    # Added 'series' as optional parameter to fix TypeError
-    if val is None: return 0.5
+    # Missing or invalid observations are unknown, not low-confidence opportunities.
+    if val is None:
+        return 0.0
     try:
+        val = float(val)
         lo, hi = [float(x) for x in spec["T"].lower().replace("cfs","").replace("ft","").split("-")]
+        if hi <= lo:
+            return 0.0
         mid = (lo+hi)/2
-    except: return 1.0
-    
+    except (TypeError, ValueError, KeyError, AttributeError):
+        return 0.0
+
     flow_score = 1.0 + max(0.0, 1.0 - abs(val - mid)/(hi-lo)) if lo <= val <= hi else 0.5
     trend_score = 0.0 if "↑" in trend else 1.5 if "↓" in trend and lo <= val <= hi else 0.5
-    
+
     # Handle optional series for lag calculation
     hours = coastal_time_since_peak(series) if series else None
     tsp_score = 1.0 if hours and hours > 48 else 0.3 if hours and hours > 24 else 0.0
-    
+
     familiar_bonus = 0.5 if spec.get("Familiar") else 0.0 # Tie-breaker weight
     return max(0.0, min(5.0, flow_score + trend_score + tsp_score + familiar_bonus))
 
 def predict_future_state(forecast_points, lead_hours):
-    if not forecast_points: return None, "stable"
+    if not forecast_points:
+        return None, "unknown"
+
     target_time = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=lead_hours)
-    points = sorted(forecast_points, key=lambda x: x.get("validTime", ""))
-    closest_val, trend = None, "stable"
-    for i, pt in enumerate(points):
-        pt_time = dt.datetime.fromisoformat(pt["validTime"].replace("Z", "+00:00"))
-        if pt_time >= target_time:
-            closest_val = pt.get("primary")
-            if i > 0:
-                prev = points[i-1].get("primary")
-                if closest_val > prev * 1.05: trend = "rising"
-                elif closest_val < prev * 0.95: trend = "dropping"
-            break
-    return closest_val, trend
+    valid_points = []
+    for pt in forecast_points:
+        try:
+            pt_time = dt.datetime.fromisoformat(pt["validTime"].replace("Z", "+00:00"))
+            value = float(pt.get("primary"))
+            if pt_time.tzinfo is None:
+                pt_time = pt_time.replace(tzinfo=dt.timezone.utc)
+            valid_points.append((pt_time, value))
+        except (KeyError, TypeError, ValueError, AttributeError):
+            continue
+
+    valid_points.sort(key=lambda item: item[0])
+    future_points = [item for item in valid_points if item[0] >= target_time]
+    if not future_points:
+        return None, "unknown"
+
+    forecast_time, forecast_value = future_points[0]
+    previous_points = [item for item in valid_points if item[0] < forecast_time]
+    trend = "stable"
+    if previous_points:
+        previous_value = previous_points[-1][1]
+        if forecast_value > previous_value * 1.05:
+            trend = "rising"
+        elif forecast_value < previous_value * 0.95:
+            trend = "dropping"
+    return forecast_value, trend
 
 def coastal_storm_cycle(trend_text, hours_since_peak):
     if "↑" in trend_text: return ("Rising", "🌧️", "#FFCDD2")
@@ -547,9 +568,18 @@ def render_top3_predictive(data, horizon="now"):
     st.subheader(f"🔥 Top Recommendations ({label_map[horizon]})")
     # Flatten data for sorting
     flat_data = [item for sublist in data.values() for item in sublist]
-    # Rank by score first, then familiarity
-    sorted_items = sorted(flat_data, key=lambda x: (x["scores"][horizon], x["spec"].get("Familiar", False)), reverse=True)
+    # Only rank rivers with a usable observation or forecast for this horizon.
+    ranked_items = [
+        item for item in flat_data
+        if item["scores"].get(horizon, 0.0) > 0.0
+        and not item.get("is_proxy", False)
+        and (item.get("last_val") is not None if horizon == "now" else True)
+    ]
+    sorted_items = sorted(ranked_items, key=lambda x: (x["scores"][horizon], x["spec"].get("Familiar", False)), reverse=True)
     top3 = sorted_items[:3]
+    if not top3:
+        st.info("No rivers have enough usable data for this recommendation horizon.")
+        return
     cols = st.columns(3)
     for idx, item in enumerate(top3):
         with cols[idx]:
