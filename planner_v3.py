@@ -39,7 +39,7 @@ RIVER_REGIONS = {
     "Southern Oregon Coast": [
         {"Name": "Winchuck", "ID": "14400200", "T": "250-900 cfs", "Hub": "Brookings"},
         {"Name": "Chetco", "ID": "14400000", "T": "1500-5000 cfs", "Hub": "Brookings"},
-        {"Name": "Pistol", "ID": "14400000", "T": "300-1100 cfs", "Hub": "Gold Beach"},
+        {"Name": "Pistol", "ID": "14400000", "T": "300-1100 cfs", "Hub": "Gold Beach", "Is_Proxy": True, "Proxy_Name": "Chetco"},
         {"Name": "Illinois", "ID": "14377100", "T": "1000-4000 cfs", "Hub": "Gold Beach"},
         {"Name": "Rogue", "ID": "14372300", "T": "2000-8000 cfs", "Hub": "Gold Beach"},
         {"Name": "Elk River", "ID": "14327250", "T": "3.0-5.0 ft", "P": "00065", "Hub": "Port Orford"},
@@ -225,6 +225,9 @@ def get_trend(series):
     return "stable"
 
 def auto_score(series, spec, weather_periods=None):
+    if spec.get("Is_Proxy"):
+        return 2.5, f"🔎 {spec.get('Proxy_Name', 'Neighbor')} proxy only — not scored against Pistol targets"
+
     if not series:
         if weather_periods:
             first = weather_periods[0]["detailedForecast"].lower()
@@ -580,6 +583,8 @@ def render_planner():
                         w_periods = LIVE_WEATHER.get(w_key, [])
                         auto, _ = auto_score(series, r, w_periods)
                         label = f"{r['Name']}"
+                        if r.get("Is_Proxy"):
+                            label += f" (proxy: {r.get('Proxy_Name', 'neighbor')}; unscored)"
                         if auto >= 4.0: label += " 🔥"
                         elif auto <= 1.0: label += " ⚠️"
                         user_ratings[r["Name"]] = st.slider(label, 0.0, 5.0, float(auto), 0.25, key=f"{r['Name']}_{r['ID']}")
