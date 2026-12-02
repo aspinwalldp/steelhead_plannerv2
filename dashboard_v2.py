@@ -618,7 +618,7 @@ def coastal_tile(item):
     st.markdown(html, unsafe_allow_html=True)
 
 def render_coastal_dashboard():
-    st.set_page_config(page_title="Coastal Dashboard", layout="wide")
+    # Page configuration is owned by expedition_v2.py; Streamlit allows it only once.
     st.title("🌊 Coastal Conditions Dashboard")
     
     # Use v3 cache to force reload of colors
