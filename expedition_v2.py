@@ -1,10 +1,12 @@
 import streamlit as st
 
 try:
-    from river_info import render_rivers
+    from river_info import render_rivers, render_river_map
 except ImportError:
     def render_rivers():
         st.error("River Info module is unavailable.")
+    def render_river_map():
+        st.error("River Map module is unavailable.")
 
 st.set_page_config(layout="wide", page_title="Expedition App V2")
 
@@ -55,6 +57,9 @@ def render_home():
         if st.button("Open River Info"):
             st.session_state.page = "river_info"
             st.rerun()
+        if st.button("Open River Map"):
+            st.session_state.page = "river_map"
+            st.rerun()
 
 # --- MAIN ROUTING ---
 if st.session_state.page == "home":
@@ -72,8 +77,17 @@ elif st.session_state.page == "planner":
         st.rerun()
     render_planner()
 
-elif st.session_state.page == "river_info":
-    if st.button("← Home"):
-        st.session_state.page = "home"
-        st.rerun()
-    render_rivers()
+elif st.session_state.page in ("river_info", "river_map"):
+    nav_home, nav_switch, _ = st.columns([1, 1, 5])
+    with nav_home:
+        if st.button("← Home"):
+            st.session_state.page = "home"
+            st.rerun()
+    with nav_switch:
+        if st.button("River Map" if st.session_state.page == "river_info" else "River List"):
+            st.session_state.page = "river_map" if st.session_state.page == "river_info" else "river_info"
+            st.rerun()
+    if st.session_state.page == "river_info":
+        render_rivers()
+    else:
+        render_river_map()
