@@ -118,11 +118,16 @@ function render(){
    if(latB!==null && Number.isFinite(latB)) return 1;
    return a.name.localeCompare(b.name);
  });
+ if(filtered.length && !filtered.some(r=>r.index===selected)) selected=filtered[0].index;
  document.getElementById('count').textContent=`${filtered.length} rivers and locations`;
  items.innerHTML=filtered.length?filtered.map(r=>`<div class="item ${r.index===selected?'selected':''}" data-index="${r.index}"><div class="itemname">${esc(r.name)}</div><div class="meta"><span>${esc(shortRegion(r.region))}</span><span class="pill ${r.evidenceClass}">${esc(r.evidence)}</span></div></div>`).join(''):'<div class="empty">No matching rivers.</div>';
  items.querySelectorAll('.item').forEach(el=>el.addEventListener('click',()=>{selected=Number(el.dataset.index);render();}));
  updateRiverMap(filtered);
- if(DATA[selected]) showDetail(DATA[selected]);
+ if(filtered.length) showDetail(DATA[selected]);
+ else {
+  document.getElementById('detail').querySelector('.panelhead').innerHTML='<b>River notes</b><small>NO MATCH</small>';
+  detail.innerHTML='<div class="empty">No rivers match the current search or region filters.</div>';
+ }
 }
 function showDetail(r){
  const d=profile(r);
