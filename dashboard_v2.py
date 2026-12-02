@@ -417,7 +417,15 @@ async def process_single_river(session, region, spec):
         # Future scores don't use 'series' history, so we pass None implicitly or explicitly
         result["scores"][f"{lead}h"] = coastal_score(f_val, spec, f_trend)
 
-    if result["last_val"] is None:
+    if result["is_proxy"]:
+        # A neighboring gauge is context only; its discharge cannot be
+        # evaluated against this river's independent target range.
+        result["scores"] = {"now": 0.0, "48h": 0.0, "96h": 0.0}
+        cond_text, cond_color = "proxy only", "#E0E0E0"
+        storm_cycle = ("Unknown", "🔎", "#E0E0E0")
+        hydro_insight = f"Proxy gauge: {result['source']} • not scored against {spec['Name']} targets"
+        spark = coastal_make_sparkline_html(result["series"])
+    elif result["last_val"] is None:
         result.update({
             "is_modeled": True, "source": "NOAA Forecast", "icon": "🧪", "timestamp": dt.datetime.now()
         })
@@ -479,7 +487,7 @@ def render_filters():
             if st.checkbox(r, value=True, key=f"filter_{r}"):
                 sel_regions.append(r)
         st.caption("Conditions")
-        conds = ["in shape", "low", "slightly high", "blown out", "too low", "no data", "likely low", "likely high", "likely in shape"]
+        conds = ["in shape", "low", "slightly high", "blown out", "too low", "no data", "likely low", "likely high", "likely in shape", "proxy only"]
         sel_conds = []
         for c in conds:
             if st.checkbox(c.title(), value=True, key=f"cond_{c}"):
@@ -600,13 +608,18 @@ def coastal_tile(item):
 
     style = f"background-color:{bg}; color:{fg}; {font_style} padding:8px; border-radius:8px; margin-bottom:10px; font-size:0.85rem; border:1px solid rgba(0,0,0,0.1); line-height:1.4;"
     
+    condition_label = (
+        f"Proxy reading from {item['source']} • not comparable to {spec['Name']} target"
+        if item.get("is_proxy") else f"{item['cond_text'].title()} • {spec['T']}"
+    )
+
     html = (
         f'<div style="{style}">'
         f'  <div style="display:flex; justify-content:space-between; align-items:center;">'
         f'    <a href="{url}" target="_blank" style="color:{fg}; text-decoration:none; font-weight:800; border-bottom:1px dotted {fg};">{spec["Name"]} {item["icon"]}</a>'
         f'    <span style="font-weight:800;">{val_str} <span style="font-size:0.75em; font-weight:normal;">{unit}</span></span>'
         f'  </div>'
-        f'  <div style="font-weight:600; opacity:0.9;">{item["cond_text"].title()} • {spec["T"]}</div>'
+        f'  <div style="font-weight:600; opacity:0.9;">{condition_label}</div>'
         f'  {fcst_html}'
         f'  <div style="font-size:0.75rem; margin-top:4px;">'
         f'    {item["spark"]} {item["trend_text"]}<br>'
