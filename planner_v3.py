@@ -189,10 +189,9 @@ def get_live_data():
         ("Forks", 47.95, -124.38)
     ]
     try:
-        loop = asyncio.new_event_loop()
-        asyncio.set_event_loop(loop)
-        return loop.run_until_complete(fetch_all_data_async(weather_locs))
-    except:
+        # Use a self-contained event loop for each cached data refresh.
+        return asyncio.run(fetch_all_data_async(weather_locs))
+    except Exception:
         return {"flows": {}, "weather": {}}
 
 # --- SCORING & UTILS ---
