@@ -69,7 +69,7 @@ function render(){
  const q=search.value.toLowerCase();
  const evidenceFilter=document.getElementById("evidenceFilter").value;
  const selectedRegions=[...document.querySelectorAll('#regionFilters input:checked')].map(el=>el.value);
- const regionOrder=['NorCal','Southern Oregon','Central Oregon','Northern Oregon','WA / OP'];
+ const regionOrder=['NorCal','Southern Oregon','Central Oregon','Northern Oregon','WA / OP','Pyramid Lake'];
  const filtered=DATA.map((r,i)=>({...r,index:i})).filter(r=>
    (!selectedRegions.length||selectedRegions.includes(r.region)) &&
    (!evidenceFilter||r.evidenceClass===evidenceFilter) &&
