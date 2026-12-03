@@ -20,9 +20,9 @@ except ImportError:
 def load_coastal_region_specs():
     # 1. NORTHERN CALIFORNIA
     COASTAL_NORCAL = [
-        {"Name": "Smith (Jed)", "lat": 41.90, "lon": -124.13, "Gauges": [{"ID": "11532500", "P": "00060", "Source": "USGS"}], "T": "1500-7500 cfs", "Low": 600, "Type": "Flashy", "N": "The Holy Grail.", "NOAA_zone": "CAC01", "NWS_ID": "JEDC1", "Familiar": True},
-        {"Name": "Eel (Main)", "lat": 40.49, "lon": -124.10, "Gauges": [{"ID": "11477000", "P": "00060", "Source": "USGS"}], "T": "2000-15000 cfs", "Low": 1000, "Type": "Large", "N": "Mainstem swing.", "NOAA_zone": "CAC02", "NWS_ID": "SCOC1", "Familiar": True},
-        {"Name": "S.F. Eel", "lat": 40.23, "lon": -123.79, "Gauges": [{"ID": "11476500", "P": "00060", "Source": "USGS"}], "T": "800-4000 cfs", "Low": 300, "Type": "Medium", "N": "Miranda gauge.", "NOAA_zone": "CAC02", "NWS_ID": "MRNC1", "Familiar": True},
+        {"Name": "Smith (Jed)", "lat": 41.90, "lon": -124.13, "Gauges": [{"ID": "11532500", "P": "00060", "Source": "USGS"}], "T": "1500-7500 cfs", "Low": 600, "Type": "Flashy", "N": "Redwood Pools/Jedediah Smith reach: classic Spey water with gravel bars and tailouts.", "NOAA_zone": "CAC01", "NWS_ID": "JEDC1", "Familiar": True},
+        {"Name": "Eel (Main)", "lat": 40.49, "lon": -124.10, "Gauges": [{"ID": "11477000", "P": "00060", "Source": "USGS"}], "T": "2000-15000 cfs", "Low": 1000, "Type": "Large", "N": "Mainstem Eel swing water; evaluate clarity and the falling hydrograph alongside discharge.", "NOAA_zone": "CAC02", "NWS_ID": "SCOC1", "Familiar": True},
+        {"Name": "S.F. Eel", "lat": 40.23, "lon": -123.79, "Gauges": [{"ID": "11476500", "P": "00060", "Source": "USGS"}], "T": "800-4000 cfs", "Low": 300, "Type": "Medium", "N": "Benbow reach: reported green around 1,500–1,800 cfs; Miranda is the downstream gauge reference.", "NOAA_zone": "CAC02", "NWS_ID": "MRNC1", "Familiar": True},
         {"Name": "Van Duzen", "lat": 40.48, "lon": -124.13, "Gauges": [{"ID": "11478500", "P": "00060", "Source": "USGS"}], "T": "500-2500 cfs", "Low": 250, "Type": "Flashy", "N": "Bridgeville gauge.", "NOAA_zone": "CAC02", "NWS_ID": "BRGC1", "Familiar": True},
         {"Name": "Redwood Cr.", "lat": 41.29, "lon": -124.09, "Gauges": [{"ID": "11482500", "P": "00060", "Source": "USGS"}], "T": "400-1500 cfs", "Low": 300, "Type": "Flashy", "N": "Orick gauge.", "NOAA_zone": "CAC02", "NWS_ID": "ORIC1", "Familiar": True},
         {"Name": "Mad River", "lat": 40.89, "lon": -124.03, "Gauges": [{"ID": "11481000", "P": "00060", "Source": "USGS"}], "T": "600-3500 cfs", "Low": 300, "Type": "Flashy", "N": "Hatchery run.", "NOAA_zone": "CAC02", "NWS_ID": "ARCC1"},
@@ -34,20 +34,20 @@ def load_coastal_region_specs():
 
     # 2. SOUTHERN OREGON COAST
     COASTAL_SOUTH_OR = [
-        {"Name": "Chetco", "lat": 42.08, "lon": -124.23, "Gauges": [{"ID": "14400000", "P": "00060", "Source": "USGS"}], "T": "1500-5000 cfs", "Low": 800, "Type": "Flashy", "N": "Fast dropper.", "NOAA_zone": "ORC01", "NWS_ID": "CHTO3", "Familiar": True},
-        {"Name": "Elk River", "lat": 42.74, "lon": -124.45, "Gauges": [{"ID": "14327250", "P": "00065", "Source": "USGS"}], "T": "4.0-6.0 ft", "Low": 3.5, "Type": "Flashy", "N": "Fish factory.", "NOAA_zone": "ORC02", "NWS_ID": "ELKO3"},
+        {"Name": "Chetco", "lat": 42.08, "lon": -124.23, "Gauges": [{"ID": "14400000", "P": "00060", "Source": "USGS"}], "T": "1500-5000 cfs", "Low": 800, "Type": "Flashy", "N": "Miles of Spey water; key access includes Loeb, Ice Box/Second Bridge, Moffitt Rock–Social Security Bar, and Nook/Miller Bars.", "NOAA_zone": "ORC01", "NWS_ID": "CHTO3", "Familiar": True},
+        {"Name": "Elk River", "lat": 42.74, "lon": -124.45, "Gauges": [{"ID": "14327250", "P": "00065", "Source": "USGS"}], "T": "3.0-5.0 ft", "Low": 3.5, "Type": "Flashy", "N": "Hatchery staff gauge: 3–5 ft reported; around 5 ft and dropping described as classic. Clears quickly after storms.", "NOAA_zone": "ORC02", "NWS_ID": "ELKO3"},
         {"Name": "Sixes", "lat": 42.82, "lon": -124.46, "Gauges": [{"ID": "14327150", "P": "00065", "Source": "USGS"}], "T": "5.0-9.0 ft", "Low": 4.0, "Type": "Flashy", "N": "Muddy banks.", "NOAA_zone": "ORC02"},
         {"Name": "Winchuck", "lat": 42.02, "lon": -124.22, "Gauges": [{"ID": "14400200", "P": "00060", "Source": "USGS"}], "T": "250-900 cfs", "Low": 200, "Type": "Flashy", "N": "Tiny, brushy.", "NOAA_zone": "ORC01"},
         {"Name": "Pistol", "lat": 42.27, "lon": -124.39, "Gauges": [{"ID": "14400000", "P": "00060", "Source": "USGS", "Is_Proxy": True, "Name_Proxy": "Chetco"}], "T": "300-1100 cfs", "Low": 250, "Type": "Flashy", "N": "Proxy: Chetco.", "NOAA_zone": "ORC01"},
         {"Name": "Illinois", "lat": 42.44, "lon": -124.08, "Gauges": [{"ID": "14377100", "P": "00060", "Source": "USGS"}], "T": "1000-4000 cfs", "Low": 800, "Type": "Mixed", "N": "Kerby gauge.", "NOAA_zone": "ORC01", "NWS_ID": "KRBO3"},
-        {"Name": "Rogue (Agness)", "lat": 42.55, "lon": -124.06, "Gauges": [{"ID": "14372300", "P": "00060", "Source": "USGS"}], "T": "2000-8000 cfs", "Low": 1500, "Type": "Medium", "N": "Canyon water.", "NOAA_zone": "ORC01", "NWS_ID": "AGNO3"},
+        {"Name": "Rogue (Agness)", "lat": 42.55, "lon": -124.06, "Gauges": [{"ID": "14372300", "P": "00060", "Source": "USGS"}], "T": "2000-8000 cfs", "Low": 1500, "Type": "Medium", "N": "Lower Rogue at Agness: swing inside edges, travel lanes and tailouts; clarity is closely tied to the Illinois River.", "NOAA_zone": "ORC01", "NWS_ID": "AGNO3"},
         {"Name": "Floras/New", "lat": 42.92, "lon": -124.45, "Gauges": [{"ID": "14327137", "P": "00060", "Source": "USGS"}], "T": "300-1100 cfs", "Low": 200, "Type": "Flashy", "N": "Langlois gauge.", "NOAA_zone": "ORC02"},
     ]
 
     # 3. CENTRAL OREGON COAST
     COASTAL_CENTRAL_OR = [
         {"Name": "Umpqua (Main)", "lat": 43.63, "lon": -123.63, "Gauges": [{"ID": "14321000", "P": "00060", "Source": "USGS"}], "T": "3000-12000 cfs", "Low": 2000, "Type": "Large", "N": "Elkton gauge.", "NOAA_zone": "ORC04", "NWS_ID": "ELKO3", "Familiar": True},
-        {"Name": "N. Umpqua", "lat": 43.30, "lon": -123.10, "Gauges": [{"ID": "14319500", "P": "00060", "Source": "USGS"}], "T": "1200-4000 cfs", "Low": 900, "Type": "Mixed", "N": "Winchester gauge.", "NOAA_zone": "ORC04", "NWS_ID": "WINO3", "Familiar": True},
+        {"Name": "N. Umpqua", "lat": 43.30, "lon": -123.10, "Gauges": [{"ID": "14319500", "P": "00060", "Source": "USGS"}], "T": "1200-4000 cfs", "Low": 900, "Type": "Mixed", "N": "Swing streamers and articulated sculpins below Soda Springs Dam; ~2,000 cfs is a multi-gauge heuristic, not a Winchester target.", "NOAA_zone": "ORC04", "NWS_ID": "WINO3", "Familiar": True},
         {"Name": "Coquille (S.F.)", "lat": 43.05, "lon": -124.16, "Gauges": [{"ID": "14325000", "P": "00065", "Source": "USGS"}], "T": "4.0-9.0 ft", "Low": 2.0, "Type": "Medium", "N": "Powers gauge.", "NOAA_zone": "ORC03", "NWS_ID": "POWO3"},
         {"Name": "Coquille (N.F.)", "lat": 43.15, "lon": -124.11, "Gauges": [{"ID": "14325000", "P": "00060", "Source": "USGS"}], "T": "600-2200 cfs", "Low": 450, "Type": "Mixed", "N": "Smaller/clearer.", "NOAA_zone": "ORC03"},
         {"Name": "Coquille (Main)", "lat": 43.11, "lon": -124.40, "Gauges": [{"ID": "14326500", "P": "00060", "Source": "USGS"}], "T": "2500-8500 cfs", "Low": 1600, "Type": "Mixed", "N": "Coquille gauge.", "NOAA_zone": "ORC03", "NWS_ID": "COQO3"},
@@ -57,12 +57,12 @@ def load_coastal_region_specs():
 
     # 4. NORTHERN OREGON COAST
     COASTAL_NORTH_OR = [
-        {"Name": "Siuslaw", "lat": 44.06, "lon": -123.95, "Gauges": [{"ID": "14307620", "P": "00065", "Source": "USGS"}], "T": "4.0-10.0 ft", "Low": 3.0, "Type": "Medium", "N": "Mapleton gauge.", "NOAA_zone": "ORC05", "NWS_ID": "MPLO3"},
-        {"Name": "Alsea", "lat": 44.38, "lon": -123.83, "Gauges": [{"ID": "14306500", "P": "00065", "Source": "USGS"}], "T": "3.0-9.0 ft", "Low": 2.0, "Type": "Flashy", "N": "Tidewater gauge.", "NOAA_zone": "ORC05", "NWS_ID": "TIDO3"},
-        {"Name": "Siletz", "lat": 44.71, "lon": -123.89, "Gauges": [{"ID": "14305500", "P": "00065", "Source": "USGS"}], "T": "3.5-8.0 ft", "Low": 2.5, "Type": "Medium", "N": "Siletz gauge.", "NOAA_zone": "ORC05", "NWS_ID": "SILO3"},
-        {"Name": "Nestucca", "lat": 45.24, "lon": -123.88, "Gauges": [{"ID": "14303600", "P": "00065", "Source": "USGS"}], "T": "3.5-7.5 ft", "Low": 2.5, "Type": "Flashy", "N": "Beaver gauge.", "NOAA_zone": "ORC06", "NWS_ID": "BEVO3"},
+        {"Name": "Siuslaw", "lat": 44.06, "lon": -123.95, "Gauges": [{"ID": "14307620", "P": "00065", "Source": "USGS"}], "T": "4.0-10.0 ft", "Low": 3.0, "Type": "Medium", "N": "Whittaker Creek–Lake Creek and middle-river gravel bars; winter steelhead mainly January–mid-April. Mapleton gauge is the reference.", "NOAA_zone": "ORC05", "NWS_ID": "MPLO3"},
+        {"Name": "Alsea", "lat": 44.38, "lon": -123.83, "Gauges": [{"ID": "14306500", "P": "00065", "Source": "USGS"}], "T": "3.0-9.0 ft", "Low": 2.0, "Type": "Flashy", "N": "Pool-and-run structure suited to swinging flies; Tidewater guide reference is 3.5–6.5 ft.", "NOAA_zone": "ORC05", "NWS_ID": "TIDO3"},
+        {"Name": "Siletz", "lat": 44.71, "lon": -123.89, "Gauges": [{"ID": "14305500", "P": "00065", "Source": "USGS"}], "T": "3.5-8.0 ft", "Low": 2.5, "Type": "Medium", "N": "Town-loop reach and beyond; long runs, pools and tailouts suit switch/Spey approaches. Guide reference: 4–6.5 ft.", "NOAA_zone": "ORC05", "NWS_ID": "SILO3"},
+        {"Name": "Nestucca", "lat": 45.24, "lon": -123.88, "Gauges": [{"ID": "14303600", "P": "00065", "Source": "USGS"}], "T": "3.5-7.5 ft", "Low": 2.5, "Type": "Flashy", "N": "Classic pool-and-run swung-fly water; late-November 2026 readings were observations, not a recommended flow range.", "NOAA_zone": "ORC06", "NWS_ID": "BEVO3"},
         {"Name": "Trask", "lat": 45.43, "lon": -123.77, "Gauges": [{"ID": "14302480", "P": "00065", "Source": "USGS"}], "T": "4.0-8.0 ft", "Low": 3.0, "Type": "Flashy", "N": "Drops quick.", "NOAA_zone": "ORC07"},
-        {"Name": "Wilson", "lat": 45.48, "lon": -123.74, "Gauges": [{"ID": "14301500", "P": "00065", "Source": "USGS"}], "T": "3.5-7.5 ft", "Low": 2.5, "Type": "Flashy", "N": "Tillamook gauge.", "NOAA_zone": "ORC07", "NWS_ID": "TLMO3"},
+        {"Name": "Wilson", "lat": 45.48, "lon": -123.74, "Gauges": [{"ID": "14301500", "P": "00065", "Source": "USGS"}], "T": "3.5-7.5 ft", "Low": 2.5, "Type": "Flashy", "N": "Hwy 6 bank access; flashy river. Wild-broodstock hatchery fish peak alongside the February–March wild run.", "NOAA_zone": "ORC07", "NWS_ID": "TLMO3"},
         {"Name": "Nehalem", "lat": 45.71, "lon": -123.75, "Gauges": [{"ID": "14301000", "P": "00065", "Source": "USGS"}], "T": "3.5-9.0 ft", "Low": 2.5, "Type": "Large", "N": "Foss gauge.", "NOAA_zone": "ORC08", "NWS_ID": "FOSO3"},
         {"Name": "N.F. Nehalem", "lat": 45.78, "lon": -123.80, "Gauges": [{"ID": "14299000", "P": "00060", "Source": "USGS"}], "T": "400-1500 cfs", "Low": 300, "Type": "Flashy", "N": "Hatchery river.", "NOAA_zone": "ORC08"},
         {"Name": "Necanicum", "lat": 45.98, "lon": -123.91, "Gauges": [{"ID": "14297000", "P": "00060", "Source": "USGS"}], "T": "300-1200 cfs", "Low": 250, "Type": "Flashy", "N": "Seaside.", "NOAA_zone": "ORC08"},
@@ -80,7 +80,7 @@ def load_coastal_region_specs():
     COASTAL_OP = [
         {"Name": "Quinault", "lat": 47.47, "lon": -123.86, "Gauges": [{"ID": "12039500", "P": "00060", "Source": "USGS"}], "T": "2000-10000 cfs", "Low": 1200, "Type": "Glacial", "N": "Rainforest giant.", "NOAA_zone": "WAC04", "NWS_ID": "QNTW1"},
         {"Name": "Queets", "lat": 47.53, "lon": -124.31, "Gauges": [{"ID": "12040500", "P": "00060", "Source": "USGS"}], "T": "2000-8000 cfs", "Low": 1000, "Type": "Glacial", "N": "Remote.", "NOAA_zone": "WAC04", "NWS_ID": "QUEW1"},
-        {"Name": "Hoh", "lat": 47.81, "lon": -124.25, "Gauges": [{"ID": "12041200", "P": "00060", "Source": "USGS"}], "T": "1500-6000 cfs", "Low": 800, "Type": "Glacial", "N": "Milky green.", "NOAA_zone": "WAC04", "NWS_ID": "HOHW1"},
+        {"Name": "Hoh", "lat": 47.81, "lon": -124.25, "Gauges": [{"ID": "12041200", "P": "00060", "Source": "USGS"}], "T": "1500-6000 cfs", "Low": 800, "Type": "Glacial", "N": "Spey sweet spot reported below 2,500 cfs; upper river at higher flows, lower river as it drops. Verify current regulations.", "NOAA_zone": "WAC04", "NWS_ID": "HOHW1"},
         {"Name": "Bogachiel", "lat": 47.93, "lon": -124.40, "Gauges": [{"ID": "12043015", "P": "00060", "Source": "USGS"}], "T": "1000-6000 cfs", "Low": 500, "Type": "Flashy", "N": "La Push.", "NOAA_zone": "WAC03", "NWS_ID": "LPUW1"},
         {"Name": "Calawah", "lat": 47.95, "lon": -124.37, "Gauges": [{"ID": "12043000", "P": "00060", "Source": "USGS"}], "T": "1000-4000 cfs", "Low": 500, "Type": "Flashy", "N": "Steep/Fast.", "NOAA_zone": "WAC03", "NWS_ID": "FKSW1"},
         {"Name": "Sol Duc", "lat": 47.98, "lon": -124.50, "Gauges": [{"ID": "12041500", "P": "00060", "Source": "USGS"}], "T": "600-2400 cfs", "Low": 350, "Type": "Mixed", "N": "Green glacial.", "NOAA_zone": "WAC03", "NWS_ID": "SOLW1"},
@@ -417,7 +417,15 @@ async def process_single_river(session, region, spec):
         # Future scores don't use 'series' history, so we pass None implicitly or explicitly
         result["scores"][f"{lead}h"] = coastal_score(f_val, spec, f_trend)
 
-    if result["last_val"] is None:
+    if result["is_proxy"]:
+        # A neighboring gauge is context only; its discharge cannot be
+        # evaluated against this river's independent target range.
+        result["scores"] = {"now": 0.0, "48h": 0.0, "96h": 0.0}
+        cond_text, cond_color = "proxy only", "#E0E0E0"
+        storm_cycle = ("Unknown", "🔎", "#E0E0E0")
+        hydro_insight = f"Proxy gauge: {result['source']} • not scored against {spec['Name']} targets"
+        spark = coastal_make_sparkline_html(result["series"])
+    elif result["last_val"] is None:
         result.update({
             "is_modeled": True, "source": "NOAA Forecast", "icon": "🧪", "timestamp": dt.datetime.now()
         })
@@ -457,9 +465,9 @@ async def fetch_all_data():
 # Renamed to force cache invalidation
 @st.cache_data(ttl=900, show_spinner=False)
 def get_dashboard_data_v3():
-    loop = asyncio.new_event_loop()
-    asyncio.set_event_loop(loop)
-    return loop.run_until_complete(fetch_all_data())
+    # Use a self-contained event loop so Streamlit reruns do not leave
+    # an open loop attached to the script thread.
+    return asyncio.run(fetch_all_data())
 
 # ============================================================
 # 5. UI RENDERERS
@@ -479,7 +487,7 @@ def render_filters():
             if st.checkbox(r, value=True, key=f"filter_{r}"):
                 sel_regions.append(r)
         st.caption("Conditions")
-        conds = ["in shape", "low", "slightly high", "blown out", "too low", "no data", "likely low", "likely high", "likely in shape"]
+        conds = ["in shape", "low", "slightly high", "blown out", "too low", "no data", "likely low", "likely high", "likely in shape", "proxy only"]
         sel_conds = []
         for c in conds:
             if st.checkbox(c.title(), value=True, key=f"cond_{c}"):
@@ -600,13 +608,18 @@ def coastal_tile(item):
 
     style = f"background-color:{bg}; color:{fg}; {font_style} padding:8px; border-radius:8px; margin-bottom:10px; font-size:0.85rem; border:1px solid rgba(0,0,0,0.1); line-height:1.4;"
     
+    condition_label = (
+        f"Proxy reading from {item['source']} • not comparable to {spec['Name']} target"
+        if item.get("is_proxy") else f"{item['cond_text'].title()} • {spec['T']}"
+    )
+
     html = (
         f'<div style="{style}">'
         f'  <div style="display:flex; justify-content:space-between; align-items:center;">'
         f'    <a href="{url}" target="_blank" style="color:{fg}; text-decoration:none; font-weight:800; border-bottom:1px dotted {fg};">{spec["Name"]} {item["icon"]}</a>'
         f'    <span style="font-weight:800;">{val_str} <span style="font-size:0.75em; font-weight:normal;">{unit}</span></span>'
         f'  </div>'
-        f'  <div style="font-weight:600; opacity:0.9;">{item["cond_text"].title()} • {spec["T"]}</div>'
+        f'  <div style="font-weight:600; opacity:0.9;">{condition_label}</div>'
         f'  {fcst_html}'
         f'  <div style="font-size:0.75rem; margin-top:4px;">'
         f'    {item["spark"]} {item["trend_text"]}<br>'
@@ -618,7 +631,7 @@ def coastal_tile(item):
     st.markdown(html, unsafe_allow_html=True)
 
 def render_coastal_dashboard():
-    st.set_page_config(page_title="Coastal Dashboard", layout="wide")
+    # Page configuration is owned by expedition_v2.py; Streamlit allows it only once.
     st.title("🌊 Coastal Conditions Dashboard")
     
     # Use v3 cache to force reload of colors
