@@ -92,18 +92,18 @@ function render(){
    if(latB!==null && Number.isFinite(latB)) return 1;
    return a.name.localeCompare(b.name);
  });
- if(filtered.length && !filtered.some(r=>r.index===selected)) selected=filtered[0].index;
- const locations=DATA.map((r,i)=>({...r,index:i})).filter(isSubLocation).filter(r=>(!selectedRegions.length||selectedRegions.includes(r.region))&&(`${r.name} ${r.description} ${r.region}`).toLowerCase().includes(q));
+ const locations=DATA.map((r,i)=>({...r,index:i})).filter(isSubLocation).filter(r=>(!selectedRegions.length||selectedRegions.includes(r.region))&&(!evidenceFilter||r.evidenceClass===evidenceFilter)&&(`${r.name} ${r.description} ${r.region}`).toLowerCase().includes(q));
+ if((filtered.length||locations.length)&&!filtered.some(r=>r.index===selected)&&!locations.some(r=>r.index===selected)) selected=filtered.length?filtered[0].index:locations[0].index;
  document.getElementById('count').textContent=`${filtered.length} rivers`;
  document.getElementById('locationCount').textContent=`${locations.length} locations`;
  locationItems.innerHTML=locations.length?locations.map(r=>`<div class="item ${r.index===selected?'selected':''}" data-index="${r.index}"><div class="itemname">${esc(r.name)}</div><div class="meta"><span>${esc(shortRegion(r.region))}</span><span class="pill ${r.evidenceClass}">${esc(r.evidence)}</span></div></div>`).join(''):'<div class="empty">No matching named locations.</div>';
  locationItems.querySelectorAll('.item').forEach(el=>el.addEventListener('click',()=>{selected=Number(el.dataset.index);render();document.getElementById('locationSublist').open=true;}));
  items.innerHTML=filtered.length?filtered.map(r=>`<div class="item ${r.index===selected?'selected':''}" data-index="${r.index}"><div class="itemname">${esc(r.name)}</div><div class="meta"><span>${esc(shortRegion(r.region))}</span><span class="pill ${r.evidenceClass}">${esc(r.evidence)}</span></div></div>`).join(''):'<div class="empty">No matching rivers.</div>';
  items.querySelectorAll('.item').forEach(el=>el.addEventListener('click',()=>{selected=Number(el.dataset.index);render();}));
- if(filtered.length) showDetail(DATA[selected]);
+ if(filtered.length||locations.length) showDetail(DATA[selected]);
  else {
   document.getElementById('detail').querySelector('.panelhead').innerHTML='<b>River notes</b><small>NO MATCH</small>';
-  detail.innerHTML='<div class="empty">No rivers match the current search or region filters.</div>';
+  detail.innerHTML='<div class="empty">No rivers or locations match the current search or filters.</div>';
  }
 }
 function showDetail(r){
