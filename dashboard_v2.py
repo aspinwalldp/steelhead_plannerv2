@@ -51,7 +51,7 @@ def load_coastal_region_specs():
         {"Name": "Coquille (S.F.)", "lat": 43.05, "lon": -124.16, "Gauges": [{"ID": "14325000", "P": "00065", "Source": "USGS"}], "T": "4.0-9.0 ft", "Low": 2.0, "Type": "Medium", "N": "Powers gauge.", "NOAA_zone": "ORC03", "NWS_ID": "POWO3"},
         {"Name": "Coquille (N.F.)", "lat": 43.15, "lon": -124.11, "Gauges": [{"ID": "14325000", "P": "00060", "Source": "USGS"}], "T": "600-2200 cfs", "Low": 450, "Type": "Mixed", "N": "Smaller/clearer.", "NOAA_zone": "ORC03"},
         {"Name": "Coquille (Main)", "lat": 43.11, "lon": -124.40, "Gauges": [{"ID": "14326500", "P": "00060", "Source": "USGS"}], "T": "2500-8500 cfs", "Low": 1600, "Type": "Mixed", "N": "Coquille gauge.", "NOAA_zone": "ORC03", "NWS_ID": "COQO3"},
-        {"Name": "Coos/Millicoma", "lat": 43.40, "lon": -124.08, "Gauges": [{"ID": "14325000", "P": "00060", "Source": "USGS"}], "T": "700-2600 cfs", "Low": 500, "Type": "Mixed", "N": "Allegany.", "NOAA_zone": "ORC03"},
+        {"Name": "Coos/Millicoma", "lat": 43.40, "lon": -124.08, "Gauges": [{"ID": "14325000", "P": "00060", "Source": "USGS"}], "T": "700-2600 cfs", "Low": 500, "Type": "Mixed", "N": "Allegany; ODFW identifies the West Fork Millicoma as the better hatchery winter-steelhead opportunity than East Fork Millicoma and South Fork Coos. No separate swing-flow threshold is established.", "NOAA_zone": "ORC03"},
         {"Name": "Tenmile", "lat": 43.59, "lon": -124.20, "Gauges": [{"ID": "NO_GAUGE", "Source": "None"}], "T": "250-900 cfs", "Low": 200, "Type": "Flashy", "N": "Monitor lake levels.", "NOAA_zone": "ORC03"},
     ]
 
@@ -64,7 +64,7 @@ def load_coastal_region_specs():
         {"Name": "Trask", "lat": 45.43, "lon": -123.77, "Gauges": [{"ID": "14302480", "P": "00065", "Source": "USGS"}], "T": "4.0-8.0 ft", "Low": 3.0, "Type": "Flashy", "N": "Drops quick.", "NOAA_zone": "ORC07"},
         {"Name": "Wilson", "lat": 45.48, "lon": -123.74, "Gauges": [{"ID": "14301500", "P": "00065", "Source": "USGS"}], "T": "3.5-7.5 ft", "Low": 2.5, "Type": "Flashy", "N": "Hwy 6 bank access; flashy river. Wild-broodstock hatchery fish peak alongside the February–March wild run.", "NOAA_zone": "ORC07", "NWS_ID": "TLMO3"},
         {"Name": "Nehalem", "lat": 45.71, "lon": -123.75, "Gauges": [{"ID": "14301000", "P": "00065", "Source": "USGS"}], "T": "3.5-9.0 ft", "Low": 2.5, "Type": "Large", "N": "Foss gauge.", "NOAA_zone": "ORC08", "NWS_ID": "FOSO3"},
-        {"Name": "N.F. Nehalem", "lat": 45.78, "lon": -123.80, "Gauges": [{"ID": "14299000", "P": "00060", "Source": "USGS"}], "T": "400-1500 cfs", "Low": 300, "Type": "Flashy", "N": "Hatchery river.", "NOAA_zone": "ORC08"},
+        {"Name": "N.F. Nehalem", "lat": 45.78, "lon": -123.80, "Gauges": [{"ID": "14299000", "P": "00060", "Source": "USGS"}], "T": "400-1500 cfs", "Low": 300, "Type": "Flashy", "N": "Hatchery winter-steelhead tributary; ODFW identifies it as an early hatchery opportunity. No separate swing-flow threshold is established.", "NOAA_zone": "ORC08"},
         {"Name": "Necanicum", "lat": 45.98, "lon": -123.91, "Gauges": [{"ID": "14297000", "P": "00060", "Source": "USGS"}], "T": "300-1200 cfs", "Low": 250, "Type": "Flashy", "N": "Seaside.", "NOAA_zone": "ORC08"},
     ]
 
