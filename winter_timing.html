@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dec–Feb Coastal Winter Steelhead Timing &amp; Swinging Evidence (Audited)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --text: #1B1C1D;
+    --text-secondary: #575B5F;
+    --border: #C4C7C5;
+    --grid-line: #E5E7EB;
+    --row-divider: #ECEFF1;
+    --row-hover: #F5F7FA;
+    --region-bg: #F8F9FA;
+    --col-alt: rgba(0, 0, 0, 0.018);
+    --winter-base: #90CAF9;
+    --winter-peak: #1A73E8;
+    --contested-bg: #B0BEC5;
+    --closure-red: #D93025;
+    --closure-bg: rgba(217, 48, 37, 0.12);
+    --partial-amber: #E37400;
+    --partial-bg: rgba(227, 116, 0, 0.14);
+    --label-bg: #FFFFFF;
+    --pill-swing-bg: #1A73E8;
+    --pill-swing-fg: #FFFFFF;
+    --pill-inferred-bg: #81C995;
+    --pill-inferred-fg: #0D3B1E;
+    --pill-presence-bg: #E0E3E7;
+    --pill-presence-fg: #2B2D2F;
+    --control-bg: #F1F3F4;
+    --control-fg: #3C4043;
+    --control-active-bg: #1B1C1D;
+    --control-active-fg: #FFFFFF;
+    --tooltip-bg: #1B1C1D;
+    --tooltip-fg: #FFFFFF;
+    --tooltip-muted: #C4C7C5;
+    --tooltip-border: #3C4043;
+    --link: #1A73E8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141414;
+      --text: #FFFFFF;
+      --text-secondary: #A2A9B0;
+      --border: #4A5050;
+      --grid-line: #2A2E32;
+      --row-divider: #23272A;
+      --row-hover: #1E2226;
+      --region-bg: #1C1F22;
+      --col-alt: rgba(255, 255, 255, 0.022);
+      --winter-base: rgba(26, 115, 232, 0.38);
+      --winter-peak: #3B82F6;
+      --contested-bg: #546E7A;
+      --closure-red: #EF5350;
+      --closure-bg: rgba(217, 48, 37, 0.25);
+      --partial-amber: #FFB74D;
+      --partial-bg: rgba(255, 183, 77, 0.2);
+      --label-bg: #141414;
+      --pill-swing-bg: #1A73E8;
+      --pill-swing-fg: #FFFFFF;
+      --pill-inferred-bg: #81C995;
+      --pill-inferred-fg: #0D3B1E;
+      --pill-presence-bg: #4A5050;
+      --pill-presence-fg: #E8EAED;
+      --control-bg: #232629;
+      --control-fg: #D0D5DA;
+      --control-active-bg: #FFFFFF;
+      --control-active-fg: #141414;
+      --tooltip-bg: #24282C;
+      --tooltip-fg: #FFFFFF;
+      --tooltip-muted: #A2A9B0;
+      --tooltip-border: #4A5050;
+      --link: #8AB4F8;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #141414;
+    --text: #FFFFFF;
+    --text-secondary: #A2A9B0;
+    --border: #4A5050;
+    --grid-line: #2A2E32;
+    --row-divider: #23272A;
+    --row-hover: #1E2226;
+    --region-bg: #1C1F22;
+    --col-alt: rgba(255, 255, 255, 0.022);
+    --winter-base: rgba(26, 115, 232, 0.38);
+    --winter-peak: #3B82F6;
+    --contested-bg: #546E7A;
+    --closure-red: #EF5350;
+    --closure-bg: rgba(217, 48, 37, 0.25);
+    --partial-amber: #FFB74D;
+    --partial-bg: rgba(255, 183, 77, 0.2);
+    --label-bg: #141414;
+    --pill-swing-bg: #1A73E8;
+    --pill-swing-fg: #FFFFFF;
+    --pill-inferred-bg: #81C995;
+    --pill-inferred-fg: #0D3B1E;
+    --pill-presence-bg: #4A5050;
+    --pill-presence-fg: #E8EAED;
+    --control-bg: #232629;
+    --control-fg: #D0D5DA;
+    --control-active-bg: #FFFFFF;
+    --control-active-fg: #141414;
+    --tooltip-bg: #24282C;
+    --tooltip-fg: #FFFFFF;
+    --tooltip-muted: #A2A9B0;
+    --tooltip-border: #4A5050;
+    --link: #8AB4F8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.4;
+  }
+
+  .card {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 16px 4px 12px;
+    background: var(--bg);
+  }
+
+  h1.title {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.26;
+    letter-spacing: -0.015em;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+  }
+
+  .legend-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 8px 0;
+    border-top: 1px solid var(--grid-line);
+    border-bottom: 1px solid var(--grid-line);
+    margin-bottom: 10px;
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  .legend-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+  }
+
+  .legend-group-label {
+    font-weight: 700;
+    color: var(--text);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .swatch-dual {
+    display: inline-flex;
+    width: 24px;
+    height: 10px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .swatch-dual span { flex: 1; height: 100%; }
+  .swatch-winter-base { background: var(--winter-base); }
+  .swatch-winter-peak { background: var(--winter-peak); }
+
+  .swatch-closure {
+    display: inline-block;
+    width: 18px;
+    height: 10px;
+    border-radius: 2px;
+    border: 1px solid var(--closure-red);
+    background-color: var(--closure-bg);
+    background-image: repeating-linear-gradient(
+      -45deg, transparent, transparent 2.5px, var(--closure-red) 2.5px, var(--closure-red) 4px
+    );
+  }
+
+  .swatch-partial {
+    display: inline-block;
+    width: 18px;
+    height: 10px;
+    border-radius: 2px;
+    border: 1px dashed var(--partial-amber);
+    background-color: var(--partial-bg);
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .filter-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    margin-right: 4px;
+  }
+
+  .filter-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: var(--control-bg);
+    color: var(--control-fg);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+
+  .filter-btn:hover { border-color: var(--border); }
+  .filter-btn.active {
+    background: var(--control-active-bg);
+    color: var(--control-active-fg);
+    font-weight: 600;
+  }
+
+  .matrix {
+    width: 100%;
+    border-top: 1.5px solid var(--text);
+    border-bottom: 1.5px solid var(--text);
+    position: relative;
+  }
+
+  .matrix-header {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 4;
+  }
+
+  .col-left-hdr {
+    width: 320px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px 6px 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    border-right: 1px solid var(--grid-line);
+  }
+
+  .col-months-hdr {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .month-hdr-cell {
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text);
+    padding: 6px 0;
+    border-right: 1px solid var(--grid-line);
+  }
+
+  .month-hdr-cell:nth-child(even) { background: var(--col-alt); }
+  .month-hdr-cell:last-child { border-right: none; }
+
+  .region-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--region-bg);
+    padding: 5px 8px 5px 6px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--grid-line);
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text);
+  }
+
+  .region-block:first-child .region-header { border-top: none; }
+
+  .region-count {
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-size: 10px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .river-row {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--row-divider);
+    min-height: 28px;
+    cursor: default;
+  }
+
+  .river-row:last-child { border-bottom: none; }
+  .river-row:hover { background: var(--row-hover); }
+
+  .river-meta {
+    width: 320px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 3px 8px 3px 6px;
+    border-right: 1px solid var(--grid-line);
+  }
+
+  .river-name {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .evidence-pill {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 3px 6px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .pill-swing { background: var(--pill-swing-bg); color: var(--pill-swing-fg); }
+  .pill-inferred { background: var(--pill-inferred-bg); color: var(--pill-inferred-fg); }
+  .pill-presence { background: var(--pill-presence-bg); color: var(--pill-presence-fg); }
+
+  .gantt-track {
+    flex: 1;
+    position: relative;
+    min-height: 28px;
+  }
+
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    pointer-events: none;
+  }
+
+  .grid-cell {
+    border-right: 1px solid var(--grid-line);
+    height: 100%;
+  }
+
+  .grid-cell:nth-child(even) { background: var(--col-alt); }
+  .grid-cell:last-child { border-right: none; }
+
+  .bar-seg {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 14px;
+    border-radius: 3px;
+    pointer-events: none;
+  }
+
+  .bar-winter-base { background: var(--winter-base); }
+  .bar-winter-peak { background: var(--winter-peak); }
+
+  .closure-seg {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 16px;
+    border: 1.5px solid var(--closure-red);
+    border-radius: 3px;
+    background-color: var(--closure-bg);
+    background-image: repeating-linear-gradient(
+      -45deg, transparent, transparent 3px, var(--closure-red) 3px, var(--closure-red) 4.5px
+    );
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .partial-seg {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 16px;
+    border: 1.5px dashed var(--partial-amber);
+    border-radius: 3px;
+    background-color: var(--partial-bg);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .inline-tag {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 1.5px 4px;
+    border-radius: 2px;
+    white-space: nowrap;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .tag-closure {
+    color: var(--closure-red);
+    background: var(--label-bg);
+    border: 1px solid var(--closure-red);
+  }
+
+  .tag-partial {
+    color: var(--partial-amber);
+    background: var(--label-bg);
+    border: 1px solid var(--partial-amber);
+  }
+
+  .tag-note {
+    color: var(--text);
+    background: var(--label-bg);
+    border: 1px solid var(--border);
+    font-weight: 600;
+  }
+
+  .empty-state {
+    padding: 24px 12px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .footer {
+    margin-top: 12px;
+    font-size: 11.5px;
+    line-height: 1.48;
+    color: var(--text-secondary);
+  }
+
+  .caption { margin-bottom: 8px; }
+
+  .sources {
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  .sources strong { color: var(--text); font-weight: 600; }
+  .sources a { color: var(--link); text-decoration: none; }
+  .sources a:hover { text-decoration: underline; }
+
+  .tooltip {
+    position: fixed;
+    z-index: 100;
+    max-width: 320px;
+    background: var(--tooltip-bg);
+    color: var(--tooltip-fg);
+    border: 1px solid var(--tooltip-border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 11.5px;
+    line-height: 1.42;
+    pointer-events: none;
+    display: none;
+  }
+
+  .tt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .tt-river { font-weight: 700; font-size: 12.5px; }
+  .tt-region { font-size: 10px; color: var(--tooltip-muted); margin-bottom: 6px; }
+  .tt-line { margin-bottom: 4px; font-size: 11px; }
+  .tt-note {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--tooltip-border);
+    font-size: 10.5px;
+    color: var(--tooltip-muted);
+  }
+
+  @media (max-width: 600px) {
+    .card { padding: 12px 2px 10px; }
+    h1.title { font-size: 16.5px; }
+    .col-left-hdr { display: none; }
+    .matrix-header { display: block; }
+    .river-row { flex-direction: column; padding: 4px 0 3px; }
+    .river-meta { width: 100%; border-right: none; padding: 0 4px 3px; }
+    .gantt-track { width: 100%; min-height: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <h1 class="title">Audited Dec–Feb Winter Steelhead Timing &amp; Swinging Evidence</h1>
+    <p class="subtitle">Strictly scoped to December, January, and February. Separates documented winter steelhead presence from direct winter fly-swinging / Spey evidence.</p>
+
+    <div class="legend-wrap" aria-label="Chart Legend">
+      <div class="legend-group">
+        <span class="legend-group-label">Dec–Feb Window</span>
+        <span class="legend-item">
+          <span class="swatch-dual"><span class="swatch-winter-base"></span><span class="swatch-winter-peak"></span></span>
+          Open / Peak (Dec–Feb portion)
+        </span>
+        <span class="legend-item">
+          <span class="swatch-closure"></span>
+          Closed in Dec (Opens Jan 1)
+        </span>
+        <span class="legend-item">
+          <span class="swatch-partial"></span>
+          Reach-Specific Dec Closure
+        </span>
+      </div>
+      <div class="legend-group">
+        <span class="legend-group-label">Dec–Feb Swinging Evidence</span>
+        <span class="evidence-pill pill-swing">Winter Spey / Swing Doc</span>
+        <span class="evidence-pill pill-inferred">River-Level / Inferred</span>
+        <span class="evidence-pill pill-presence">Presence Only</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="filter-group" id="region-filters" role="group" aria-label="Filter by region">
+        <span class="filter-label">Region</span>
+        <button type="button" class="filter-btn active" data-region="all">All</button>
+        <button type="button" class="filter-btn" data-region="oregon">Oregon Coast</button>
+        <button type="button" class="filter-btn" data-region="california">California</button>
+      </div>
+      <div class="filter-group" id="evidence-filters" role="group" aria-label="Filter by Dec–Feb swinging evidence">
+        <span class="filter-label">Swinging Evidence</span>
+        <button type="button" class="filter-btn active" data-evidence="all">All</button>
+        <button type="button" class="filter-btn" data-evidence="swing">Winter Spey / Swing Doc</button>
+        <button type="button" class="filter-btn" data-evidence="inferred">River-Level / Inferred</button>
+        <button type="button" class="filter-btn" data-evidence="presence">Presence Only</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="matrix" id="matrix" role="region" aria-label="Dec–Feb Winter Steelhead Matrix">
+    <div class="matrix-header">
+      <div class="col-left-hdr">
+        <span>River / Basin</span>
+        <span>Dec–Feb Swinging Evidence</span>
+      </div>
+      <div class="col-months-hdr">
+        <div class="month-hdr-cell">December</div>
+        <div class="month-hdr-cell">January</div>
+        <div class="month-hdr-cell">February</div>
+      </div>
+    </div>
+    <div id="matrix-body"></div>
+  </div>
+
+  <div class="footer">
+    <p class="caption">Audited winter-only matrix (December–February). Summer steelhead, fall half-pounder fisheries, and March–April extensions are excluded. Where a source documents winter swinging without naming exact months, timing is explicitly labeled "winter, months unspecified" in tooltips. All listed rivers have documented Dec–Feb winter steelhead presence; tags classify swinging evidence only.</p>
+    <p class="sources">
+      <strong>Data sources:</strong>
+      <a href="https://www.eregulations.com/oregon/fishing/southwest-zone" target="_blank" rel="noopener noreferrer">ODFW SW Zone Regs</a>;
+      <a href="https://myodfw.com/recreation-report/fishing-report/southwest-zone" target="_blank" rel="noopener noreferrer">ODFW Recreation Report</a>;
+      <a href="https://wildlife.ca.gov/Fishing/Inland/Low-Flow" target="_blank" rel="noopener noreferrer">CDFW Low-Flow Closures</a>;
+      <a href="https://wildlife.ca.gov/News/Archive/Day/2/Month/5/Year/2025" target="_blank" rel="noopener noreferrer">CDFW Mad River Hatchery Closure (May 2025)</a>;
+      <a href="https://www.keystonedsteel.com/app/guides/wilson-river-oregon-deep-dive/" target="_blank" rel="noopener noreferrer">Keystoned Steel (Wilson/Lincoln/Smith/Trinity/Eel)</a>;
+      <a href="https://steelbridgeguides.com/trinity-river-steelhead/" target="_blank" rel="noopener noreferrer">Steelbridge Guides</a>;
+      <a href="https://www.confluenceoutfitters.com/upper-rogue-spey.aspx" target="_blank" rel="noopener noreferrer">Confluence Outfitters</a>;
+      <a href="https://www.speylesson.com/guided-trips" target="_blank" rel="noopener noreferrer">Spey Lesson</a>;
+      <a href="https://gorgeflyshop.com/pages/north-umpqua-river-fly-fishing-guide" target="_blank" rel="noopener noreferrer">Gorge Fly Shop</a>;
+      <a href="https://calflyfisher.com/destinations/the-smith-river/" target="_blank" rel="noopener noreferrer">California Fly Fisher</a>;
+      <a href="https://diyflyfishing.guide/destinations/eel-river-(south-fork)-california" target="_blank" rel="noopener noreferrer">DIY Fly Fishing</a>;
+      <a href="https://troutline.co/california/mad-river" target="_blank" rel="noopener noreferrer">Troutline</a>;
+      <a href="https://www.billkiene.com/articles/fly-fishing-the-gualala-river/" target="_blank" rel="noopener noreferrer">Bill Kiene</a>.
+    </p>
+    <p class="sources" style="margin-top:8px;padding-top:7px;border-top:1px solid var(--grid-line);">
+      <strong>Regulatory reference only — Oregon Smith River (Douglas County; not a fishing-inventory row):</strong>
+      Mainstem mouth–Spencer Creek is open year-round for hatchery steelhead; Spencer Creek–Sisters Creek is open Dec 1–Apr 30; North Fork Smith mouth–Johnson Creek is open year-round for hatchery steelhead. No Dec–Feb wade/swing or Spey reach evidence is documented here. Check current ODFW regulations before fishing.
+    </p>
+  </div>
+</div>
+
+<div class="tooltip" id="tooltip" role="tooltip"></div>
+
+<script>
+(function() {
+  window.addEventListener('message', function(e) {
+    if (e.data && (e.data.theme === 'light' || e.data.theme === 'dark')) {
+      document.documentElement.setAttribute('data-theme', e.data.theme);
+    }
+  });
+
+  // Scale [0, 3]: Dec = [0, 1], Jan = [1, 2], Feb = [2, 3]
+  const EVIDENCE_META = {
+    swing: { label: 'Winter Spey / Swing Doc', pillClass: 'pill-swing' },
+    inferred: { label: 'River-Level / Inferred', pillClass: 'pill-inferred' },
+    presence: { label: 'Presence Only', pillClass: 'pill-presence' }
+  };
+
+  const RIVERS = [
+    // Oregon North Coast
+    {
+      river: 'Necanicum',
+      region: 'Oregon North Coast',
+      state: 'oregon',
+      evidence: 'presence',
+      openStart: 0, openEnd: 3,
+      peakStart: 0, peakEnd: 2,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Dec–Jan early hatchery (40k smolts); Feb wild winter',
+      swingText: 'No site-specific swinging documented (river-level fly fishing listed).',
+      note: 'Bank access at Klootchy Creek Park, Black\'s Bridge, and Hwy 53 Bridge at Necanicum Jct (deadline). No USGS gauge; clears fast post-rain.'
+    },
+    {
+      river: 'North Fork Nehalem',
+      region: 'Oregon North Coast',
+      state: 'oregon',
+      evidence: 'presence',
+      openStart: 0, openEnd: 3,
+      peakStart: 0, peakEnd: 2,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Dec–Jan early hatchery peak (~1,300/yr avg harvest); wild broodstock later',
+      swingText: 'No Dec–Feb swinging documented.',
+      note: 'Access at Nehalem Hatchery (Hwy 53 MP 8), Hamlet Rd, Aldervale, plus Weyerhaeuser 2025–26 permit-only corridor below hatchery. Early hatchery retention ends after Jan.'
+    },
+    {
+      river: 'Nehalem Mainstem & Salmonberry',
+      region: 'Oregon North Coast',
+      state: 'oregon',
+      evidence: 'inferred',
+      openStart: 0, openEnd: 3,
+      peakStart: 2, peakEnd: 3,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Dec–Feb wild C&R (builds into Feb)',
+      swingText: 'River-level swinging noted by aggregator; named winter swing runs unverified.',
+      note: 'No hatchery winter steelhead; USGS 14301000 (Foss). Access via Vernonia, Nehalem River Rd, Foss Rd, and Roy Cr Park.'
+    },
+    {
+      river: 'Miami',
+      region: 'Oregon North Coast',
+      state: 'oregon',
+      evidence: 'presence',
+      openStart: 0, openEnd: 3,
+      peakStart: 1, peakEnd: 3,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Dec–Feb wild winter C&R (Jan–Feb peak within Jan–Mar)',
+      swingText: 'No Dec–Feb swinging documented.',
+      note: 'Clears rapidly when larger Tillamook rivers blow out. Very limited public access (fee private access near Moss Cr; Hwy 101 bridge at low tide).'
+    },
+    {
+      river: 'Kilchis',
+      region: 'Oregon North Coast',
+      state: 'oregon',
+      evidence: 'inferred',
+      openStart: 0, openEnd: 3,
+      peakStart: 1, peakEnd: 3,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Dec–Feb (Jan–Feb peak within Jan–Mar)',
+      swingText: 'River-level Spey swinging noted by aggregator; specific holes unverified.',
+      note: 'Small aquamarine stream that clears fast. Access at Kilchis County Park (fee) and Kilchis River Forest Rd to South Fork. No USGS gauge.'
+    },
+    {
+      river: 'Wilson',
+      region: 'Oregon North Coast',
+      state: 'oregon',
+      evidence: 'swing',
+      openStart: 0, openEnd: 3,
+      peakStart: 1, peakEnd: 3,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Dec lower drifts/tidewater; Jan river-wide; Feb middle-river peak',
+      swingText: 'Documented sink-tip swinging (Vanderzanden–Hwy 6–Lees Camp; winter, months unspecified; guide synthesis).',
+      note: 'USGS 14301500. Heavy weekend boat pressure on Mills Bridge–Sollie Smith and Siskeyville–Vanderzanden. Note storm-clearing contradiction vs. Trask/Kilchis.'
+    },
+    {
+      river: 'Trask',
+      region: 'Oregon North Coast',
+      state: 'oregon',
+      evidence: 'swing',
+      openStart: 0, openEnd: 3,
+      peakStart: 1, peakEnd: 3,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Dec–Feb (Jan–Feb peak within Jan–Mar; NF & SF open Dec 1)',
+      swingText: 'Documented winter Spey swinging (winter, months unspecified); Cedar Cr–Loren\'s summer fly rule does not apply in winter.',
+      note: 'USGS 14302480. Primarily wild winter steelhead; Hatchery access road closed to unauthorized vehicles (Jan 2026 slide).'
+    },
+    {
+      river: 'Nestucca & Three Rivers',
+      region: 'Oregon North Coast',
+      state: 'oregon',
+      evidence: 'inferred',
+      openStart: 0, openEnd: 3,
+      peakStart: 2, peakEnd: 3,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Dec–mid-Jan hatchery; Jan–Feb broodstock & native run building in Feb',
+      swingText: 'Winter fly fishing listed for Nestucca & Three Rivers; specific winter wade-swing runs unverified.',
+      note: 'USGS 14303600 (Beaver). Public forest/BLM bank access above Blaine; private pasture below Blaine. Three Rivers is a winter hatchery high-water backup.'
+    },
+
+    // Oregon Mid Coast
+    {
+      river: 'Siletz',
+      region: 'Oregon Mid Coast',
+      state: 'oregon',
+      evidence: 'swing',
+      openStart: 0, openEnd: 3,
+      peakStart: 1, peakEnd: 3,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Dec–Feb (ODFW confirms winter fish moving Dec–Jan; Feb guided trips)',
+      swingText: 'Documented winter Spey swinging (12\'6" 7-wt, Skagit, T-11) on tailouts from Siletz town to Logsden & Moonshine Park (winter, months unspecified).',
+      note: 'USGS 14305500. Heavy drift-boat congestion at Moonshine Park and Siletz town loop.'
+    },
+    {
+      river: 'Alsea (Main, NF, SF & Five Rivers)',
+      region: 'Oregon Mid Coast',
+      state: 'oregon',
+      evidence: 'inferred',
+      openStart: 0, openEnd: 3,
+      peakStart: 1, peakEnd: 3,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Dec–Feb (early + late hatchery; Jan–Feb peak)',
+      swingText: 'River-level Spey setup noted (12\'6" 7-wt, Skagit, T-11); NF & SF ban angling from floating devices.',
+      note: 'USGS 14306500 (Tidewater). Public wade/bank access at Alsea Hatchery (NF), McBee Park (SF), Blackberry/River Edge, and Five Rivers/Fall Creek.'
+    },
+    {
+      river: 'Siuslaw & Lake Creek',
+      region: 'Oregon Mid Coast',
+      state: 'oregon',
+      evidence: 'inferred',
+      openStart: 0, openEnd: 3,
+      peakStart: 1.5, peakEnd: 3,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Dec–Feb (ODFW trap at Whittaker showing fish by Jan; peak late Jan–Feb)',
+      swingText: 'Guided winter fly boat trips operate on Siuslaw & Lake Cr; wade-swing bars undocumented.',
+      note: 'USGS 14307620 (Mapleton). Whittaker Creek Campground to Lake Creek has boat/bank pull-offs.'
+    },
+
+    // Oregon Southwest & South Coast
+    {
+      river: 'Mainstem Umpqua',
+      region: 'Oregon Southwest & South Coast',
+      state: 'oregon',
+      evidence: 'presence',
+      openStart: 0, openEnd: 3,
+      peakStart: 2, peakEnd: 3,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Dec–Feb (starts Dec below Elkton, builds Feb)',
+      swingText: 'No Dec–Feb wading/swinging documented. General access and presence only; no established wade-and-swing reach documented.',
+      note: 'USGS 14321000 (Elkton). General bank access along Elkton–River Forks corridor (Sawyer\\'s Rapids, Family Camp, Bunch Bar, Scottsburg, Cleveland Rapids); these are access/landmark references, not documented swing runs.'
+    },
+    {
+      river: 'North Umpqua',
+      region: 'Oregon Southwest & South Coast',
+      state: 'oregon',
+      evidence: 'swing',
+      openStart: 0, openEnd: 3,
+      peakStart: 2, peakEnd: 3,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: 'Reopened Dec 1',
+      timingText: 'Dec–Jan transition into deeper holding water; stronger winter push Feb',
+      swingText: 'Documented winter sink-tip/two-handed swinging in Rock Cr–Soda Springs fly water (winter, months unspecified). Summer dry-fly runs excluded.',
+      note: 'Winter spots noted: Swiftwater Park, Steamboat Inn/Mott Bridge (fly-only), and Whistler\'s Bend (below fly water). Reopened Dec 1, 2026.'
+    },
+    {
+      river: 'South Umpqua',
+      region: 'Oregon Southwest & South Coast',
+      state: 'oregon',
+      evidence: 'presence',
+      openStart: 0, openEnd: 3,
+      peakStart: 1, peakEnd: 3,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Dec–Feb (few fish Dec; picks up Jan–Feb peak)',
+      swingText: 'Downgraded: Spey guide trips cited were Mar–Apr only (outside Dec–Feb). No Dec–Feb swinging documented.',
+      note: 'Open Dec 1 mouth to Jackson Cr Bridge (hatchery retention only). Public parks: Stanton Park (Riddle), Lawson Bar (Canyonville), Canyonville–Roseburg corridor.'
+    },
+    {
+      river: 'Coos / Millicoma (WF, EF, SF)',
+      region: 'Oregon Southwest & South Coast',
+      state: 'oregon',
+      evidence: 'inferred',
+      openStart: 0, openEnd: 3,
+      peakStart: 0, peakEnd: 2.5,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Dec–mid-Feb peak on WF & EF Millicoma; Dec–Feb on SF Coos',
+      swingText: 'Regional guide notes winter swinging can produce; no named swing runs verified.',
+      note: 'Primarily bank/wading streams. WF Millicoma (MIC / Elliott SF), EF Millicoma (Nesika Park), Rooke-Higgins; SF Coos requires Weyerhaeuser permit. No USGS gauge.'
+    },
+    {
+      river: 'Coquille (SF, NF, EF)',
+      region: 'Oregon Southwest & South Coast',
+      state: 'oregon',
+      evidence: 'inferred',
+      openStart: 0, openEnd: 3,
+      peakStart: 1, peakEnd: 3,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'NF Dec–Feb; SF Dec–Feb; EF Jan–Feb (wild harvest on EF)',
+      swingText: 'Regional guide notes winter swinging can produce; SF is heavily drift-boated.',
+      note: 'USGS 14325000 (SF Powers). Public access: LaVerne Park (NF), Myrtle Grove / Orchard Hole / Powers County Park (SF), Frona Park / BLM (EF).'
+    },
+    {
+      river: 'Elk & Sixes',
+      region: 'Oregon Southwest & South Coast',
+      state: 'oregon',
+      evidence: 'presence',
+      openStart: 0, openEnd: 3,
+      peakStart: 1, peakEnd: 3,
+      closedDec: false,
+      partialDec: 'Upper Sixes',
+      inlineNote: null,
+      timingText: 'Dec–Feb (peak Jan–Feb); Sixes above Edson Cr closed Dec, opens Jan 1',
+      swingText: 'No Dec–Feb swinging documented (drift-boat & gear dominant).',
+      note: 'USGS 14327300 (Elk) & 14327150 (Sixes). Elk clears faster than Sixes; wild harvest 1/day, 3/season with Rogue-South Coast tag.'
+    },
+    {
+      river: 'Rogue (Lower, Middle & Upper)',
+      region: 'Oregon Southwest & South Coast',
+      state: 'oregon',
+      evidence: 'swing',
+      openStart: 0, openEnd: 3,
+      peakStart: 2, peakEnd: 3,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: 'Upper timing contested',
+      timingText: 'Lower/Middle: Dec–Feb; Upper winter-run: Jan–mid-Feb (Confluence) vs. Mar (Spey Lesson); Dec upper fish mainly late summer-run',
+      swingText: 'Documented winter Spey swinging on Lower Rogue (13\' 8-wt, T8/T11; winter unspecified) & guided Upper Rogue Spey wade trips (Jan–Feb).',
+      note: 'Upper tailwater below Lost Creek Dam rarely blows out in winter. Summer 800–2,500 cfs benchmark excluded.'
+    },
+    {
+      river: 'Applegate',
+      region: 'Oregon Southwest & South Coast',
+      state: 'oregon',
+      evidence: 'swing',
+      openStart: 1, openEnd: 3,
+      peakStart: 2, peakEnd: 3,
+      closedDec: true,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Closed Dec; opens Jan 1 (Jan–Feb; Feb peak within Feb–Mar)',
+      swingText: 'Documented guided winter Spey swinging in Feb (March excluded). No angling from floating devices.',
+      note: 'USGS 14369500 (Wilderville). Public gravel-bottom wading parks: Cantrall-Buckley, Fish Hatchery Park, Jackson Campground, McKee Bridge.'
+    },
+    {
+      river: 'Hunter Creek',
+      region: 'Oregon Southwest & South Coast',
+      state: 'oregon',
+      evidence: 'presence',
+      openStart: 1, openEnd: 3,
+      peakStart: null, peakEnd: null,
+      closedDec: true,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Closed Dec; opens Jan 1 (Jan–Feb within Jan 1–Mar 31)',
+      swingText: 'No Dec–Feb swinging documented.',
+      note: 'Mouth to North Fork; wild harvest 1/day, 3/season with tag. Tributaries closed.'
+    },
+    {
+      river: 'Chetco',
+      region: 'Oregon Southwest & South Coast',
+      state: 'oregon',
+      evidence: 'swing',
+      openStart: 0, openEnd: 3,
+      peakStart: 1, peakEnd: 3,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Dec–Feb (peak late Jan–Feb; wild harvest 1/day, 3/season with tag)',
+      swingText: 'Guided winter Spey swinging documented (winter, months unspecified); <4,000 cfs figure is a drift-boat observation.',
+      note: 'USGS 14400000 (Brookings/Ice Box). Extensive public gravel bars: Social Security, Loeb SP, Ice Box, Miller, Nook, Redwood, Low Water Bridge.'
+    },
+
+    // California North Coast & Klamath-Trinity
+    {
+      river: 'Smith (CA)',
+      region: 'California North Coast & Klamath-Trinity',
+      state: 'california',
+      evidence: 'swing',
+      openStart: 0.5, openEnd: 3,
+      peakStart: 1, peakEnd: 3,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Late Dec–Feb (peak Jan–Feb); clears fastest in NorCal (48–72 hrs)',
+      swingText: 'Documented winter Spey/swung-fly runs: Park Hole, Below Forks, Society Hole, Peacock Bar, mainstem tailouts (winter, months unspecified).',
+      note: 'USGS 11532500 (<600 cfs closure above Rowdy Cr; mouth–Rowdy stays open). SF closed year-round George Tryon Bridge to Craigs Cr.'
+    },
+    {
+      river: 'Klamath',
+      region: 'California North Coast & Klamath-Trinity',
+      state: 'california',
+      evidence: 'swing',
+      openStart: 0.5, openEnd: 3,
+      peakStart: 1, peakEnd: 3,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: 'Post-2024 hydrograph',
+      timingText: 'Late Dec–Feb adult winter steelhead ("green drop" after storms)',
+      swingText: 'Documented winter sink-tip swinging (T-11/T-14, dark streamers/egg leeches). Fall Orleans <=2,500 cfs & unverified-season Klamath Glen flows excluded.',
+      note: '2024 dam removals shifted river to natural hydrograph; verify 2026 lower-river CDFW quota notices.'
+    },
+    {
+      river: 'Trinity',
+      region: 'California North Coast & Klamath-Trinity',
+      state: 'california',
+      evidence: 'swing',
+      openStart: 0, openEnd: 3,
+      peakStart: 1, peakEnd: 3,
+      closedDec: false,
+      partialDec: 'Canyon closed Dec',
+      inlineNote: null,
+      timingText: 'Dec–Feb (peak Jan–Feb); Canyon (Cedar Flat–Hawkins Bar) closed Dec, opens Jan 1',
+      swingText: 'Directly documented Jan guided winter Spey swinging (Lewiston–Pigeon Point) & 450–800 cfs swinging heuristic.',
+      note: 'USGS 11525500 (Lewiston dam-controlled upper) & USGS 11530000 (Hoopa rain-driven lower). Summer/fall rules removed.'
+    },
+    {
+      river: 'Redwood Creek',
+      region: 'California North Coast & Klamath-Trinity',
+      state: 'california',
+      evidence: 'presence',
+      openStart: 0, openEnd: 3,
+      peakStart: null, peakEnd: null,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Dec–Feb (when >=300 cfs at Orick)',
+      swingText: 'No site-specific Dec–Feb swinging documented.',
+      note: 'USGS 11482500 (Orick; CDFW low-flow floor 300 cfs mouth–Bond Cr). Public access at Orick Beach / Redwood Nat\'l & State Parks.'
+    },
+    {
+      river: 'Mad',
+      region: 'California North Coast & Klamath-Trinity',
+      state: 'california',
+      evidence: 'swing',
+      openStart: 0, openEnd: 3,
+      peakStart: 1, peakEnd: 3,
+      closedDec: false,
+      partialDec: 'Mouth–200 yds',
+      inlineNote: 'Hatchery closed 2025',
+      timingText: 'Dec–Feb (peak Jan–Feb); mouth–200 yds closed Dec, opens Jan 1',
+      swingText: 'Documented swinging riffles/runs on Blue Lake / Hatchery Reach (winter, months unspecified).',
+      note: 'USGS 11481000 (<200 cfs CDFW closure). Mad River Fish Hatchery permanently ended fish production May/June 2025; RM 17 grounds remain open sunrise–sunset for access.'
+    },
+    {
+      river: 'Mainstem Eel',
+      region: 'California North Coast & Klamath-Trinity',
+      state: 'california',
+      evidence: 'swing',
+      openStart: 0, openEnd: 3,
+      peakStart: 1.5, peakEnd: 3,
+      closedDec: false,
+      partialDec: 'Upper closed Dec',
+      inlineNote: null,
+      timingText: 'Dec estuary transit; Jan–Feb Lower/Middle (late Jan on drop); Upper (SF–Cape Horn Dam) closed Dec, opens Jan 1',
+      swingText: 'Documented winter Spey swinging on Lower Main Stem (Fulmor Rd–Van Duzen / Scotia–Rio Dell; winter, months unspecified).',
+      note: 'USGS 11477000 (Scotia; <350 cfs CDFW closure). Stays muddy 2–5+ days post-peak; fishes longer on the drop once tributaries clear.'
+    },
+    {
+      river: 'South Fork Eel',
+      region: 'California North Coast & Klamath-Trinity',
+      state: 'california',
+      evidence: 'swing',
+      openStart: 0, openEnd: 3,
+      peakStart: 1, peakEnd: 3,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Dec–Feb (fresh fish Dec–Jan; peak Jan–Feb)',
+      swingText: 'Documented winter Spey swinging (Skagit T-11/T-14 in lower 20% of pool tailouts & redwood bank slots).',
+      note: 'USGS 11476500 (Miranda; <340 cfs CDFW closure). Clears 1–2+ days faster than Mainstem Eel into emerald green. Public access at Richardson Grove, Benbow SRA, Humboldt Redwoods SP.'
+    },
+    {
+      river: 'Van Duzen',
+      region: 'California North Coast & Klamath-Trinity',
+      state: 'california',
+      evidence: 'swing',
+      openStart: 1, openEnd: 3,
+      peakStart: 1, peakEnd: 3,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: 'Run starts Jan',
+      timingText: 'Jan–Feb (winter steelhead run begins Jan; open Dec under regs when >=150 cfs)',
+      swingText: 'Documented guided winter Spey swinging (T-14, intruders; Chalk Bluffs, Grizzly Cr SP, Goat Rock).',
+      note: 'USGS 11478500 (Bridgeville; <150 cfs CDFW legal floor). Public access also at Van Duzen County Park (Swimmer\'s Delight & Pamplin Grove, Hwy 36).'
+    },
+
+    // California Mendocino, Sonoma & Central Coast
+    {
+      river: 'Mattole',
+      region: 'California Mendocino, Sonoma & Central Coast',
+      state: 'california',
+      evidence: 'inferred',
+      openStart: 1, openEnd: 3,
+      peakStart: null, peakEnd: null,
+      closedDec: true,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Closed Dec; opens Jan 1 (Jan–Feb within Jan 1–Mar 31; barbless artificials)',
+      swingText: 'Fly fishing/streamers noted; specific Dec–Feb wade-swing runs unverified.',
+      note: 'USGS 11469000 (Petrolia; <320 cfs CDFW closure Oct 1–Jan 31). Public access at Petrolia, A.W. County Park, Honeydew Hole; mouth–200 yds & above Honeydew Cr closed all year.'
+    },
+    {
+      river: 'Navarro',
+      region: 'California Mendocino, Sonoma & Central Coast',
+      state: 'california',
+      evidence: 'inferred',
+      openStart: 0, openEnd: 3,
+      peakStart: null, peakEnd: null,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Dec–Feb (when >=200 cfs at Navarro gauge)',
+      swingText: 'Fly-rod tailout noted at Sand Beach turnout (Hwy 128) & licensed fly guides operate; named winter Spey runs unverified.',
+      note: 'USGS 11468000 (<200 cfs CDFW closure). Public corridor along Navarro River Redwoods SP / Dimmick area / Navarro Beach.'
+    },
+    {
+      river: 'Garcia',
+      region: 'California Mendocino, Sonoma & Central Coast',
+      state: 'california',
+      evidence: 'inferred',
+      openStart: 0, openEnd: 3,
+      peakStart: null, peakEnd: null,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Dec–Feb (barbless; regulated on Navarro proxy >=200 cfs)',
+      swingText: 'Multiple licensed fly guides operate on river; named winter swing runs unverified.',
+      note: 'No dedicated USGS gauge (regulated by Navarro 11468000). Open only below Eureka Hill Rd Bridge; Windy Hollow Rd South & BLM Point Arena–Stornetta nearby.'
+    },
+    {
+      river: 'Gualala',
+      region: 'California Mendocino, Sonoma & Central Coast',
+      state: 'california',
+      evidence: 'swing',
+      openStart: 0.5, openEnd: 3,
+      peakStart: 1, peakEnd: 3,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Late Dec–Feb (peak Jan–Feb; wild C&R)',
+      swingText: 'Documented fly-fishing/swinging pools above Hwy 1 (Minor, Thompson, Donkey, Snag; winter, months unspecified).',
+      note: 'USGS 11467510 (SF Gualala; <150 cfs CDFW closure). Verify current foot access above Hwy 1 / Twin Bridges following 2015 timberland changes.'
+    },
+    {
+      river: 'Russian',
+      region: 'California Mendocino, Sonoma & Central Coast',
+      state: 'california',
+      evidence: 'swing',
+      openStart: 0, openEnd: 3,
+      peakStart: 1, peakEnd: 2,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: null,
+      timingText: 'Dec–Feb (peak Jan; keep marked hatchery only; tributaries closed)',
+      swingText: 'Documented swinging at public gravel beaches (Willow Cr, Cassini, Monte Rio, Vacation Beach, Johnson\'s, Steelhead Beach, Wohler Br; winter, months unspecified).',
+      note: 'USGS 11467000 (Guerneville; <300 cfs CDFW closure). Sonoma County Parks access; Duncans Mills & Jimtown landmarks.'
+    },
+    {
+      river: 'San Lorenzo',
+      region: 'California Mendocino, Sonoma & Central Coast',
+      state: 'california',
+      evidence: 'presence',
+      openStart: 0, openEnd: 3,
+      peakStart: null, peakEnd: null,
+      closedDec: false,
+      partialDec: null,
+      inlineNote: 'Sat/Sun/Wed/Hol only',
+      timingText: 'Dec–Feb (Sat, Sun, Wed, holidays, opener ONLY; >=40 cfs at Big Trees)',
+      swingText: 'No Dec–Feb swinging documented.',
+      note: 'USGS 11160500 (Big Trees; <40 cfs CDFW closure). Open mouth to Lomond St Bridge only; tributaries closed; barbless.'
+    }
+  ];
+
+  const REGION_ORDER = [
+    'Oregon North Coast',
+    'Oregon Mid Coast',
+    'Oregon Southwest & South Coast',
+    'California North Coast & Klamath-Trinity',
+    'California Mendocino, Sonoma & Central Coast'
+  ];
+
+  let activeRegion = 'all';
+  let activeEvidence = 'all';
+
+  const tooltip = document.getElementById('tooltip');
+
+  function showTooltip(r, evt) {
+    const meta = EVIDENCE_META[r.evidence];
+    let html = '<div class="tt-head"><span class="tt-river">' + r.river + '</span>' +
+      '<span class="evidence-pill ' + meta.pillClass + '">' + meta.label + '</span></div>' +
+      '<div class="tt-region">' + r.region + '</div>' +
+      '<div class="tt-line"><strong>Dec–Feb Timing:</strong> ' + r.timingText + '</div>' +
+      '<div class="tt-line"><strong>Swinging / Spey Evidence:</strong> ' + r.swingText + '</div>' +
+      '<div class="tt-note">' + r.note + '</div>';
+    tooltip.innerHTML = html;
+    tooltip.style.display = 'block';
+    positionTooltip(evt);
+  }
+
+  function positionTooltip(evt) {
+    const pad = 12;
+    const rect = tooltip.getBoundingClientRect();
+    let x = evt.clientX + 14;
+    let y = evt.clientY + 14;
+    if (x + rect.width > window.innerWidth - pad) x = evt.clientX - rect.width - 14;
+    if (x < pad) x = pad;
+    if (y + rect.height > window.innerHeight - pad) y = evt.clientY - rect.height - 14;
+    if (y < pad) y = pad;
+    tooltip.style.left = x + 'px';
+    tooltip.style.top = y + 'px';
+  }
+
+  function hideTooltip() { tooltip.style.display = 'none'; }
+
+  function updateCounts() {
+    const oregonCount = RIVERS.filter(r => r.state === 'oregon').length;
+    const caCount = RIVERS.filter(r => r.state === 'california').length;
+    document.querySelector('[data-region="all"]').textContent = 'All (' + RIVERS.length + ')';
+    document.querySelector('[data-region="oregon"]').textContent = 'Oregon Coast (' + oregonCount + ')';
+    document.querySelector('[data-region="california"]').textContent = 'California (' + caCount + ')';
+  }
+
+  function renderMatrix() {
+    const body = document.getElementById('matrix-body');
+    body.innerHTML = '';
+
+    const filtered = RIVERS.filter(r => {
+      const regOk = activeRegion === 'all' || r.state === activeRegion;
+      const evOk = activeEvidence === 'all' || r.evidence === activeEvidence;
+      return regOk && evOk;
+    });
+
+    if (filtered.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.textContent = 'No rivers match the selected filters.';
+      body.appendChild(empty);
+      return;
+    }
+
+    REGION_ORDER.forEach(regionName => {
+      const rows = filtered.filter(r => r.region === regionName);
+      if (rows.length === 0) return;
+
+      const block = document.createElement('div');
+      block.className = 'region-block';
+
+      const hdr = document.createElement('div');
+      hdr.className = 'region-header';
+      hdr.innerHTML = '<span>' + regionName + '</span><span class="region-count">' + rows.length + (rows.length === 1 ? ' river' : ' rivers') + '</span>';
+      block.appendChild(hdr);
+
+      rows.forEach(r => {
+        const metaInfo = EVIDENCE_META[r.evidence];
+        const row = document.createElement('div');
+        row.className = 'river-row';
+        row.tabIndex = 0;
+
+        const meta = document.createElement('div');
+        meta.className = 'river-meta';
+        meta.innerHTML = '<span class="river-name" title="' + r.river + '">' + r.river + '</span>' +
+          '<span class="evidence-pill ' + metaInfo.pillClass + '">' + metaInfo.label + '</span>';
+        row.appendChild(meta);
+
+        const track = document.createElement('div');
+        track.className = 'gantt-track';
+
+        const gridBg = document.createElement('div');
+        gridBg.className = 'grid-bg';
+        for (let i = 0; i < 3; i++) {
+          const gc = document.createElement('div');
+          gc.className = 'grid-cell';
+          gridBg.appendChild(gc);
+        }
+        track.appendChild(gridBg);
+
+        // Full Dec closure overlay
+        if (r.closedDec) {
+          const cl = document.createElement('div');
+          cl.className = 'closure-seg';
+          cl.style.left = '1.5%';
+          cl.style.width = '30.5%';
+          track.appendChild(cl);
+
+          const cTag = document.createElement('span');
+          cTag.className = 'inline-tag tag-closure';
+          cTag.style.left = '16.7%';
+          cTag.textContent = 'Closed Dec';
+          track.appendChild(cTag);
+        }
+
+        // Open winter bar
+        const baseBar = document.createElement('div');
+        baseBar.className = 'bar-seg bar-winter-base';
+        baseBar.style.left = ((r.openStart / 3) * 100 + 0.8).toFixed(2) + '%';
+        baseBar.style.width = (((r.openEnd - r.openStart) / 3) * 100 - 1.6).toFixed(2) + '%';
+        track.appendChild(baseBar);
+
+        // Peak bar
+        if (r.peakStart !== null && r.peakEnd !== null) {
+          const peakBar = document.createElement('div');
+          peakBar.className = 'bar-seg bar-winter-peak';
+          peakBar.style.left = ((r.peakStart / 3) * 100 + 0.8).toFixed(2) + '%';
+          peakBar.style.width = (((r.peakEnd - r.peakStart) / 3) * 100 - 1.6).toFixed(2) + '%';
+          track.appendChild(peakBar);
+        }
+
+        // Partial Dec closure badge
+        if (r.partialDec) {
+          const pSeg = document.createElement('div');
+          pSeg.className = 'partial-seg';
+          pSeg.style.left = '1.5%';
+          pSeg.style.width = '30.5%';
+          track.appendChild(pSeg);
+
+          const pTag = document.createElement('span');
+          pTag.className = 'inline-tag tag-partial';
+          pTag.style.left = '16.7%';
+          pTag.textContent = r.partialDec;
+          track.appendChild(pTag);
+        }
+
+        // Optional inline note
+        if (r.inlineNote) {
+          const nTag = document.createElement('span');
+          nTag.className = 'inline-tag tag-note';
+          nTag.style.left = r.partialDec ? '66%' : '50%';
+          nTag.textContent = r.inlineNote;
+          track.appendChild(nTag);
+        }
+
+        row.appendChild(track);
+
+        row.addEventListener('mouseenter', evt => showTooltip(r, evt));
+        row.addEventListener('mousemove', evt => positionTooltip(evt));
+        row.addEventListener('mouseleave', hideTooltip);
+        row.addEventListener('focus', () => {
+          const rect = row.getBoundingClientRect();
+          showTooltip(r, { clientX: rect.left + rect.width * 0.4, clientY: rect.bottom });
+        });
+        row.addEventListener('blur', hideTooltip);
+
+        block.appendChild(row);
+      });
+
+      body.appendChild(block);
+    });
+  }
+
+  document.getElementById('region-filters').addEventListener('click', function(e) {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    activeRegion = btn.getAttribute('data-region');
+    this.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+    renderMatrix();
+  });
+
+  document.getElementById('evidence-filters').addEventListener('click', function(e) {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    activeEvidence = btn.getAttribute('data-evidence');
+    this.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+    renderMatrix();
+  });
+
+  updateCounts();
+  renderMatrix();
+})();
+</script>
+</body>
+</html>
