@@ -64,8 +64,8 @@ def render_home():
             st.rerun()
 
     with c4:
-        st.info("### 📅 Winter Timing\\nAudited December–February timing and swinging evidence.")
-        if st.button("Open Winter Timing"):
+        st.info("### 📅 Swinging Info\\nDecember–February timing and swinging evidence.")
+        if st.button("Open Swinging Info"):
             st.session_state.page = "winter_timing"
             st.rerun()
 
