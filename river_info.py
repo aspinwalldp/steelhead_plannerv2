@@ -1,5 +1,4 @@
 import streamlit as st
-import streamlit.components.v1 as components
 from pathlib import Path
 
 
@@ -8,7 +7,12 @@ def _render_html(filename, height):
     if not html_path.is_file():
         st.error(f"River interface file is missing: {filename}")
         return
-    components.html(html_path.read_text(encoding="utf-8"), height=height, scrolling=True)
+    st.iframe(
+        html_path,
+        width="stretch",
+        height=height,
+        alt=filename.replace("_", " ").replace(".html", ""),
+    )
 
 
 def render_rivers():
