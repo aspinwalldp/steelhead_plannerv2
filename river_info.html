@@ -113,7 +113,7 @@ function locationRecords(){
  });
 }
 function riverRecords(){return records.filter(r=>!isNamedLocation(r));}
-function selectedRecord(){return records.find(r=>r.index===selected)||records[0];}
+function selectedRecord(){return locationRecords().find(r=>r.index===selected)||records.find(r=>r.index===selected)||records[0];}
 function selectRecord(index,zoom=true){
  selected=index;render();
  const r=selectedRecord(),ll=coords(r),marker=markers.get(index);
