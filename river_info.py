@@ -20,4 +20,4 @@ def render_river_map():
 
 
 def render_winter_timing():
-    _render_html("winter_timing.html", 1900)
+    _render_html("winter_timing.html", 2600)
