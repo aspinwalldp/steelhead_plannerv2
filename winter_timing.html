@@ -365,7 +365,7 @@
     text-overflow: ellipsis;
   }
 
-  .evidence-pill {
+  .info-pill {
     display: inline-block;
     font-size: 9.5px;
     font-weight: 600;
@@ -549,7 +549,7 @@
 <div class="card">
   <div class="header">
     <h1 class="title">Swinging Info</h1>
-    <p class="subtitle">Strictly scoped to December, January, and February. Separates documented winter steelhead presence from direct winter fly-swinging / Spey evidence.</p>
+    
 
     <div class="legend-wrap" aria-label="Chart Legend">
       <div class="legend-group">
@@ -568,10 +568,10 @@
         </span>
       </div>
       <div class="legend-group">
-        <span class="legend-group-label">Dec–Feb Swinging Evidence</span>
-        <span class="evidence-pill pill-swing">Winter Spey / Swing Doc</span>
-        <span class="evidence-pill pill-inferred">River-Level / Inferred</span>
-        <span class="evidence-pill pill-presence">Presence Only</span>
+        <span class="legend-group-label">Dec–Feb Swinging Info</span>
+        <span class="info-pill pill-swing">Winter Spey / Swing Doc</span>
+        <span class="info-pill pill-inferred">River-Level / Inferred</span>
+        <span class="info-pill pill-presence">Presence Only</span>
       </div>
     </div>
 
@@ -582,12 +582,12 @@
         <button type="button" class="filter-btn" data-region="oregon">Oregon Coast</button>
         <button type="button" class="filter-btn" data-region="california">California</button>
       </div>
-      <div class="filter-group" id="evidence-filters" role="group" aria-label="Filter by Dec–Feb swinging evidence">
-        <span class="filter-label">Swinging Evidence</span>
-        <button type="button" class="filter-btn active" data-evidence="all">All</button>
-        <button type="button" class="filter-btn" data-evidence="swing">Winter Spey / Swing Doc</button>
-        <button type="button" class="filter-btn" data-evidence="inferred">River-Level / Inferred</button>
-        <button type="button" class="filter-btn" data-evidence="presence">Presence Only</button>
+      <div class="filter-group" id="info-filters" role="group" aria-label="Filter by Dec–Feb swinging info">
+        <span class="filter-label">Swinging Info</span>
+        <button type="button" class="filter-btn active" data-info="all">All</button>
+        <button type="button" class="filter-btn" data-info="swing">Winter Spey / Swing Doc</button>
+        <button type="button" class="filter-btn" data-info="inferred">River-Level / Inferred</button>
+        <button type="button" class="filter-btn" data-info="presence">Presence Only</button>
       </div>
     </div>
   </div>
@@ -596,7 +596,7 @@
     <div class="matrix-header">
       <div class="col-left-hdr">
         <span>River / Basin</span>
-        <span>Dec–Feb Swinging Evidence</span>
+        <span>Dec–Feb Swinging Info</span>
       </div>
       <div class="col-months-hdr">
         <div class="month-hdr-cell">December</div>
@@ -607,29 +607,7 @@
     <div id="matrix-body"></div>
   </div>
 
-  <div class="footer">
-    <p class="caption">Audited winter-only matrix (December–February). Summer steelhead, fall half-pounder fisheries, and March–April extensions are excluded. Where a source documents winter swinging without naming exact months, timing is explicitly labeled "winter, months unspecified" in tooltips. All listed rivers have documented Dec–Feb winter steelhead presence; tags classify swinging evidence only.</p>
-    <p class="sources">
-      <strong>Data sources:</strong>
-      <a href="https://www.eregulations.com/oregon/fishing/southwest-zone" target="_blank" rel="noopener noreferrer">ODFW SW Zone Regs</a>;
-      <a href="https://myodfw.com/recreation-report/fishing-report/southwest-zone" target="_blank" rel="noopener noreferrer">ODFW Recreation Report</a>;
-      <a href="https://wildlife.ca.gov/Fishing/Inland/Low-Flow" target="_blank" rel="noopener noreferrer">CDFW Low-Flow Closures</a>;
-      <a href="https://wildlife.ca.gov/News/Archive/Day/2/Month/5/Year/2025" target="_blank" rel="noopener noreferrer">CDFW Mad River Hatchery Closure (May 2025)</a>;
-      <a href="https://www.keystonedsteel.com/app/guides/wilson-river-oregon-deep-dive/" target="_blank" rel="noopener noreferrer">Keystoned Steel (Wilson/Lincoln/Smith/Trinity/Eel)</a>;
-      <a href="https://steelbridgeguides.com/trinity-river-steelhead/" target="_blank" rel="noopener noreferrer">Steelbridge Guides</a>;
-      <a href="https://www.confluenceoutfitters.com/upper-rogue-spey.aspx" target="_blank" rel="noopener noreferrer">Confluence Outfitters</a>;
-      <a href="https://www.speylesson.com/guided-trips" target="_blank" rel="noopener noreferrer">Spey Lesson</a>;
-      <a href="https://gorgeflyshop.com/pages/north-umpqua-river-fly-fishing-guide" target="_blank" rel="noopener noreferrer">Gorge Fly Shop</a>;
-      <a href="https://calflyfisher.com/destinations/the-smith-river/" target="_blank" rel="noopener noreferrer">California Fly Fisher</a>;
-      <a href="https://diyflyfishing.guide/destinations/eel-river-(south-fork)-california" target="_blank" rel="noopener noreferrer">DIY Fly Fishing</a>;
-      <a href="https://troutline.co/california/mad-river" target="_blank" rel="noopener noreferrer">Troutline</a>;
-      <a href="https://www.billkiene.com/articles/fly-fishing-the-gualala-river/" target="_blank" rel="noopener noreferrer">Bill Kiene</a>.
-    </p>
-    <p class="sources" style="margin-top:8px;padding-top:7px;border-top:1px solid var(--grid-line);">
-      <strong>Regulatory reference only — Oregon Smith River (Douglas County; not a fishing-inventory row):</strong>
-      Mainstem mouth–Spencer Creek is open year-round for hatchery steelhead; Spencer Creek–Sisters Creek is open Dec 1–Apr 30; North Fork Smith mouth–Johnson Creek is open year-round for hatchery steelhead. No Dec–Feb wade/swing or Spey reach evidence is documented here. Check current ODFW regulations before fishing.
-    </p>
-  </div>
+  
 </div>
 
 <div class="tooltip" id="tooltip" role="tooltip"></div>
@@ -655,7 +633,7 @@
       river: 'Necanicum',
       region: 'Oregon North Coast',
       state: 'oregon',
-      evidence: 'presence',
+      info: 'presence',
       openStart: 0, openEnd: 3,
       peakStart: 0, peakEnd: 2,
       closedDec: false,
@@ -669,7 +647,7 @@
       river: 'North Fork Nehalem',
       region: 'Oregon North Coast',
       state: 'oregon',
-      evidence: 'presence',
+      info: 'presence',
       openStart: 0, openEnd: 3,
       peakStart: 0, peakEnd: 2,
       closedDec: false,
@@ -683,7 +661,7 @@
       river: 'Nehalem Mainstem & Salmonberry',
       region: 'Oregon North Coast',
       state: 'oregon',
-      evidence: 'inferred',
+      info: 'inferred',
       openStart: 0, openEnd: 3,
       peakStart: 2, peakEnd: 3,
       closedDec: false,
@@ -697,7 +675,7 @@
       river: 'Miami',
       region: 'Oregon North Coast',
       state: 'oregon',
-      evidence: 'presence',
+      info: 'presence',
       openStart: 0, openEnd: 3,
       peakStart: 1, peakEnd: 3,
       closedDec: false,
@@ -711,7 +689,7 @@
       river: 'Kilchis',
       region: 'Oregon North Coast',
       state: 'oregon',
-      evidence: 'inferred',
+      info: 'inferred',
       openStart: 0, openEnd: 3,
       peakStart: 1, peakEnd: 3,
       closedDec: false,
@@ -725,7 +703,7 @@
       river: 'Wilson',
       region: 'Oregon North Coast',
       state: 'oregon',
-      evidence: 'swing',
+      info: 'swing',
       openStart: 0, openEnd: 3,
       peakStart: 1, peakEnd: 3,
       closedDec: false,
@@ -739,7 +717,7 @@
       river: 'Trask',
       region: 'Oregon North Coast',
       state: 'oregon',
-      evidence: 'swing',
+      info: 'swing',
       openStart: 0, openEnd: 3,
       peakStart: 1, peakEnd: 3,
       closedDec: false,
@@ -753,7 +731,7 @@
       river: 'Nestucca & Three Rivers',
       region: 'Oregon North Coast',
       state: 'oregon',
-      evidence: 'inferred',
+      info: 'inferred',
       openStart: 0, openEnd: 3,
       peakStart: 2, peakEnd: 3,
       closedDec: false,
@@ -769,7 +747,7 @@
       river: 'Siletz',
       region: 'Oregon Mid Coast',
       state: 'oregon',
-      evidence: 'swing',
+      info: 'swing',
       openStart: 0, openEnd: 3,
       peakStart: 1, peakEnd: 3,
       closedDec: false,
@@ -783,7 +761,7 @@
       river: 'Alsea (Main, NF, SF & Five Rivers)',
       region: 'Oregon Mid Coast',
       state: 'oregon',
-      evidence: 'inferred',
+      info: 'inferred',
       openStart: 0, openEnd: 3,
       peakStart: 1, peakEnd: 3,
       closedDec: false,
@@ -797,7 +775,7 @@
       river: 'Siuslaw & Lake Creek',
       region: 'Oregon Mid Coast',
       state: 'oregon',
-      evidence: 'inferred',
+      info: 'inferred',
       openStart: 0, openEnd: 3,
       peakStart: 1.5, peakEnd: 3,
       closedDec: false,
@@ -813,7 +791,7 @@
       river: 'Mainstem Umpqua',
       region: 'Oregon Southwest & South Coast',
       state: 'oregon',
-      evidence: 'presence',
+      info: 'presence',
       openStart: 0, openEnd: 3,
       peakStart: 2, peakEnd: 3,
       closedDec: false,
@@ -827,7 +805,7 @@
       river: 'North Umpqua',
       region: 'Oregon Southwest & South Coast',
       state: 'oregon',
-      evidence: 'swing',
+      info: 'swing',
       openStart: 0, openEnd: 3,
       peakStart: 2, peakEnd: 3,
       closedDec: false,
@@ -841,7 +819,7 @@
       river: 'South Umpqua',
       region: 'Oregon Southwest & South Coast',
       state: 'oregon',
-      evidence: 'presence',
+      info: 'presence',
       openStart: 0, openEnd: 3,
       peakStart: 1, peakEnd: 3,
       closedDec: false,
@@ -855,7 +833,7 @@
       river: 'Coos / Millicoma (WF, EF, SF)',
       region: 'Oregon Southwest & South Coast',
       state: 'oregon',
-      evidence: 'inferred',
+      info: 'inferred',
       openStart: 0, openEnd: 3,
       peakStart: 0, peakEnd: 2.5,
       closedDec: false,
@@ -869,7 +847,7 @@
       river: 'Coquille (SF, NF, EF)',
       region: 'Oregon Southwest & South Coast',
       state: 'oregon',
-      evidence: 'inferred',
+      info: 'inferred',
       openStart: 0, openEnd: 3,
       peakStart: 1, peakEnd: 3,
       closedDec: false,
@@ -883,7 +861,7 @@
       river: 'Elk & Sixes',
       region: 'Oregon Southwest & South Coast',
       state: 'oregon',
-      evidence: 'presence',
+      info: 'presence',
       openStart: 0, openEnd: 3,
       peakStart: 1, peakEnd: 3,
       closedDec: false,
@@ -897,7 +875,7 @@
       river: 'Rogue (Lower, Middle & Upper)',
       region: 'Oregon Southwest & South Coast',
       state: 'oregon',
-      evidence: 'swing',
+      info: 'swing',
       openStart: 0, openEnd: 3,
       peakStart: 2, peakEnd: 3,
       closedDec: false,
@@ -911,7 +889,7 @@
       river: 'Applegate',
       region: 'Oregon Southwest & South Coast',
       state: 'oregon',
-      evidence: 'swing',
+      info: 'swing',
       openStart: 1, openEnd: 3,
       peakStart: 2, peakEnd: 3,
       closedDec: true,
@@ -925,7 +903,7 @@
       river: 'Hunter Creek',
       region: 'Oregon Southwest & South Coast',
       state: 'oregon',
-      evidence: 'presence',
+      info: 'presence',
       openStart: 1, openEnd: 3,
       peakStart: null, peakEnd: null,
       closedDec: true,
@@ -939,7 +917,7 @@
       river: 'Chetco',
       region: 'Oregon Southwest & South Coast',
       state: 'oregon',
-      evidence: 'swing',
+      info: 'swing',
       openStart: 0, openEnd: 3,
       peakStart: 1, peakEnd: 3,
       closedDec: false,
@@ -955,7 +933,7 @@
       river: 'Smith (CA)',
       region: 'California North Coast & Klamath-Trinity',
       state: 'california',
-      evidence: 'swing',
+      info: 'swing',
       openStart: 0.5, openEnd: 3,
       peakStart: 1, peakEnd: 3,
       closedDec: false,
@@ -969,7 +947,7 @@
       river: 'Klamath',
       region: 'California North Coast & Klamath-Trinity',
       state: 'california',
-      evidence: 'swing',
+      info: 'swing',
       openStart: 0.5, openEnd: 3,
       peakStart: 1, peakEnd: 3,
       closedDec: false,
@@ -983,7 +961,7 @@
       river: 'Trinity',
       region: 'California North Coast & Klamath-Trinity',
       state: 'california',
-      evidence: 'swing',
+      info: 'swing',
       openStart: 0, openEnd: 3,
       peakStart: 1, peakEnd: 3,
       closedDec: false,
@@ -997,7 +975,7 @@
       river: 'Redwood Creek',
       region: 'California North Coast & Klamath-Trinity',
       state: 'california',
-      evidence: 'presence',
+      info: 'presence',
       openStart: 0, openEnd: 3,
       peakStart: null, peakEnd: null,
       closedDec: false,
@@ -1011,7 +989,7 @@
       river: 'Mad',
       region: 'California North Coast & Klamath-Trinity',
       state: 'california',
-      evidence: 'swing',
+      info: 'swing',
       openStart: 0, openEnd: 3,
       peakStart: 1, peakEnd: 3,
       closedDec: false,
@@ -1025,7 +1003,7 @@
       river: 'Mainstem Eel',
       region: 'California North Coast & Klamath-Trinity',
       state: 'california',
-      evidence: 'swing',
+      info: 'swing',
       openStart: 0, openEnd: 3,
       peakStart: 1.5, peakEnd: 3,
       closedDec: false,
@@ -1039,7 +1017,7 @@
       river: 'South Fork Eel',
       region: 'California North Coast & Klamath-Trinity',
       state: 'california',
-      evidence: 'swing',
+      info: 'swing',
       openStart: 0, openEnd: 3,
       peakStart: 1, peakEnd: 3,
       closedDec: false,
@@ -1053,7 +1031,7 @@
       river: 'Van Duzen',
       region: 'California North Coast & Klamath-Trinity',
       state: 'california',
-      evidence: 'swing',
+      info: 'swing',
       openStart: 1, openEnd: 3,
       peakStart: 1, peakEnd: 3,
       closedDec: false,
@@ -1069,7 +1047,7 @@
       river: 'Mattole',
       region: 'California Mendocino, Sonoma & Central Coast',
       state: 'california',
-      evidence: 'inferred',
+      info: 'inferred',
       openStart: 1, openEnd: 3,
       peakStart: null, peakEnd: null,
       closedDec: true,
@@ -1083,7 +1061,7 @@
       river: 'Navarro',
       region: 'California Mendocino, Sonoma & Central Coast',
       state: 'california',
-      evidence: 'inferred',
+      info: 'inferred',
       openStart: 0, openEnd: 3,
       peakStart: null, peakEnd: null,
       closedDec: false,
@@ -1097,7 +1075,7 @@
       river: 'Garcia',
       region: 'California Mendocino, Sonoma & Central Coast',
       state: 'california',
-      evidence: 'inferred',
+      info: 'inferred',
       openStart: 0, openEnd: 3,
       peakStart: null, peakEnd: null,
       closedDec: false,
@@ -1111,7 +1089,7 @@
       river: 'Gualala',
       region: 'California Mendocino, Sonoma & Central Coast',
       state: 'california',
-      evidence: 'swing',
+      info: 'swing',
       openStart: 0.5, openEnd: 3,
       peakStart: 1, peakEnd: 3,
       closedDec: false,
@@ -1125,7 +1103,7 @@
       river: 'Russian',
       region: 'California Mendocino, Sonoma & Central Coast',
       state: 'california',
-      evidence: 'swing',
+      info: 'swing',
       openStart: 0, openEnd: 3,
       peakStart: 1, peakEnd: 2,
       closedDec: false,
@@ -1139,7 +1117,7 @@
       river: 'San Lorenzo',
       region: 'California Mendocino, Sonoma & Central Coast',
       state: 'california',
-      evidence: 'presence',
+      info: 'presence',
       openStart: 0, openEnd: 3,
       peakStart: null, peakEnd: null,
       closedDec: false,
@@ -1160,17 +1138,17 @@
   ];
 
   let activeRegion = 'all';
-  let activeEvidence = 'all';
+  let activeInfo = 'all';
 
   const tooltip = document.getElementById('tooltip');
 
   function showTooltip(r, evt) {
-    const meta = EVIDENCE_META[r.evidence];
+    const meta = EVIDENCE_META[r.info];
     let html = '<div class="tt-head"><span class="tt-river">' + r.river + '</span>' +
-      '<span class="evidence-pill ' + meta.pillClass + '">' + meta.label + '</span></div>' +
+      '<span class="info-pill ' + meta.pillClass + '">' + meta.label + '</span></div>' +
       '<div class="tt-region">' + r.region + '</div>' +
       '<div class="tt-line"><strong>Dec–Feb Timing:</strong> ' + r.timingText + '</div>' +
-      '<div class="tt-line"><strong>Swinging / Spey Evidence:</strong> ' + r.swingText + '</div>' +
+      '<div class="tt-line"><strong>Swinging / Spey Info:</strong> ' + r.swingText + '</div>' +
       '<div class="tt-note">' + r.note + '</div>';
     tooltip.innerHTML = html;
     tooltip.style.display = 'block';
@@ -1206,7 +1184,7 @@
 
     const filtered = RIVERS.filter(r => {
       const regOk = activeRegion === 'all' || r.state === activeRegion;
-      const evOk = activeEvidence === 'all' || r.evidence === activeEvidence;
+      const evOk = activeInfo === 'all' || r.info === activeInfo;
       return regOk && evOk;
     });
 
@@ -1231,7 +1209,7 @@
       block.appendChild(hdr);
 
       rows.forEach(r => {
-        const metaInfo = EVIDENCE_META[r.evidence];
+        const metaInfo = EVIDENCE_META[r.info];
         const row = document.createElement('div');
         row.className = 'river-row';
         row.tabIndex = 0;
@@ -1239,7 +1217,7 @@
         const meta = document.createElement('div');
         meta.className = 'river-meta';
         meta.innerHTML = '<span class="river-name" title="' + r.river + '">' + r.river + '</span>' +
-          '<span class="evidence-pill ' + metaInfo.pillClass + '">' + metaInfo.label + '</span>';
+          '<span class="info-pill ' + metaInfo.pillClass + '">' + metaInfo.label + '</span>';
         row.appendChild(meta);
 
         const track = document.createElement('div');
@@ -1335,10 +1313,10 @@
     renderMatrix();
   });
 
-  document.getElementById('evidence-filters').addEventListener('click', function(e) {
+  document.getElementById('info-filters').addEventListener('click', function(e) {
     const btn = e.target.closest('.filter-btn');
     if (!btn) return;
-    activeEvidence = btn.getAttribute('data-evidence');
+    activeInfo = btn.getAttribute('data-info');
     this.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
     renderMatrix();
   });
