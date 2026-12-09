@@ -43,19 +43,19 @@ def render_home():
 
     c1, c2, c3, c4 = st.columns(4)
     with c1:
-        st.info("### 🌊 Coastal Dashboard\nView real-time USGS flows and NOAA forecasts.")
+        st.info("🌊 **Coastal Dashboard**\n\nView real-time USGS flows and NOAA forecasts.")
         if st.button("Open Dashboard"):
             st.session_state.page = "dashboard"
             st.rerun()
 
     with c2:
-        st.success("### 🗺️ Trip Planner\nPlan expeditions using predictive hydrology & real routing.")
+        st.success("🗺️ **Trip Planner**\n\nPlan expeditions using predictive hydrology and real routing.")
         if st.button("Open Planner"):
             st.session_state.page = "planner"
             st.rerun()
 
     with c3:
-        st.warning("### 🐟 River Info\nRiver locations, access references, and firsthand notes.")
+        st.warning("🐟 **River Info**\n\nRiver locations, access, and firsthand notes.")
         if st.button("Open River Info"):
             st.session_state.page = "river_info"
             st.rerun()
@@ -64,7 +64,7 @@ def render_home():
             st.rerun()
 
     with c4:
-        st.info("### 📅 Swinging Info\nDecember–February timing and swinging evidence.")
+        st.info("📅 **Swinging Info**\n\nDecember–February timing and swinging information.")
         if st.button("Open Swinging Info"):
             st.session_state.page = "winter_timing"
             st.rerun()
