@@ -81,7 +81,7 @@ let selected = 0;
 const items=document.getElementById('items'), locationItems=document.getElementById('locationItems');
 const detail=document.getElementById('detailbody'), search=document.getElementById('search');
 const isTitoLocation=r=>/^(Eel|Van Duzen) - /.test(r.profileKey||"");
-const isNamedLocation=r=>r.pointType==="location" && (isTitoLocation(r) || /^(Eel River|Van Duzen River) - /.test(r.name));
+const isNamedLocation=r=>r.pointType==="location";
 const legacyAliases={"McCann Run":"Eel River - McCann Run","No Name Pullout":"Eel River - No Name Pullout","High Rock":"Eel River - High Rock","High Rock Gravel Bar":"Eel River - High Rock Gravel Bar","Holmes Flat":"Eel River - Holmes Flat","Old Shively Bridge":"Eel River - Old Shively Bridge","Stafford":"Eel River - Stafford","Upper Van Duzen":"Tito's Upper Van Duzen","E Ferry Road":"Eel River - E Ferry Road"};
 const map=L.map('riverMap',{scrollWheelZoom:true}).setView([40.4,-123.9],8);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
