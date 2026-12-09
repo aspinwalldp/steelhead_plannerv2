@@ -106,7 +106,7 @@ function render(){
 }
 function showDetail(r){
  const d=profile(r);
- document.getElementById('detail').querySelector('.panelhead').innerHTML='<b>River notes</b><small>FIELD NOTES</small>';
+ document.getElementById('detail').querySelector('.panelhead').innerHTML='<b>River notes</b>';
  detail.innerHTML=`<div class="region">${esc(r.region)}</div><h2>${esc(cleanName(r.name))}</h2>
  <div class="grid2">
   <div class="info"><label>Notes</label><p>${esc(d.approach||"No notes supplied.")}</p></div>
