@@ -194,6 +194,25 @@ def get_live_data():
     except Exception:
         return {"flows": {}, "weather": {}}
 
+async def fetch_reedsport_weather_async():
+    connector = aiohttp.TCPConnector(ssl=False)
+    async with aiohttp.ClientSession(connector=connector) as session:
+        _, periods = await fetch_weather_async(
+            session, "Reedsport, OR", 43.70, -124.09
+        )
+        return periods
+
+
+@st.cache_data(ttl=900)
+def get_weather_dashboard_data():
+    weather = get_live_data().get("weather", {}).copy()
+    try:
+        weather["Reedsport, OR"] = asyncio.run(fetch_reedsport_weather_async())
+    except Exception:
+        weather["Reedsport, OR"] = []
+    return weather
+
+
 # --- SCORING & UTILS ---
 
 def parse_range(t_str):
@@ -793,3 +812,45 @@ def render_planner():
                             precip_clean = format_precip_text(txt)
                             st.caption(f"**{x['name']}**: {x['temperature']}°F. {x['shortForecast']} {precip_clean}")
                     else: st.caption("No Data")
+
+def render_weather_dashboard():
+    """Standalone weather page reusing the Trip Planner's existing NWS data and formatting."""
+    st.title("🌤️ Weather Dashboard")
+
+    with st.spinner("Fetching Live Weather..."):
+        live_weather = get_weather_dashboard_data()
+
+    with st.expander("🌤️ Weather Forecast", expanded=True):
+        t1, t2 = st.tabs(["36-Hour Detail", "5-Day Outlook"])
+        display_locs = [
+            "Pyramid", "Eureka", "Crescent City", "Brookings",
+            "Coos Bay", "Tillamook", "Forks", "Reedsport, OR"
+        ]
+
+        with t1:
+            cols = st.columns(3)
+            for i, name in enumerate(display_locs):
+                periods = live_weather.get(name, [])
+                with cols[i % 3]:
+                    st.markdown(f"**{name}**")
+                    if periods:
+                        for x in periods[:3]:
+                            txt = x["detailedForecast"]
+                            precip_clean = format_precip_text(txt)
+                            st.caption(f"**{x['name']}**: {x['temperature']}°F. {x['shortForecast']}\n*Wind: {x.get('windSpeed')} | {precip_clean}*")
+                    else:
+                        st.caption("No Data")
+
+        with t2:
+            cols = st.columns(3)
+            for i, name in enumerate(display_locs):
+                periods = live_weather.get(name, [])
+                with cols[i % 3]:
+                    st.markdown(f"**{name}**")
+                    if periods:
+                        for x in periods[:10:2]:
+                            txt = x["detailedForecast"]
+                            precip_clean = format_precip_text(txt)
+                            st.caption(f"**{x['name']}**: {x['temperature']}°F. {x['shortForecast']} {precip_clean}")
+                    else:
+                        st.caption("No Data")
