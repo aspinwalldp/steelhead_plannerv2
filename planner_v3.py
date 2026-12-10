@@ -186,14 +186,32 @@ def get_live_data():
         ("Brookings", 42.05, -124.27), 
         ("Coos Bay", 43.36, -124.21),
         ("Tillamook", 45.45, -123.84),
-        ("Forks", 47.95, -124.38),
-        ("Reedsport, OR", 43.70, -124.09)
+        ("Forks", 47.95, -124.38)
     ]
     try:
         # Use a self-contained event loop for each cached data refresh.
         return asyncio.run(fetch_all_data_async(weather_locs))
     except Exception:
         return {"flows": {}, "weather": {}}
+
+async def fetch_reedsport_weather_async():
+    connector = aiohttp.TCPConnector(ssl=False)
+    async with aiohttp.ClientSession(connector=connector) as session:
+        _, periods = await fetch_weather_async(
+            session, "Reedsport, OR", 43.70, -124.09
+        )
+        return periods
+
+
+@st.cache_data(ttl=900)
+def get_weather_dashboard_data():
+    weather = get_live_data().get("weather", {}).copy()
+    try:
+        weather["Reedsport, OR"] = asyncio.run(fetch_reedsport_weather_async())
+    except Exception:
+        weather["Reedsport, OR"] = []
+    return weather
+
 
 # --- SCORING & UTILS ---
 
@@ -800,8 +818,7 @@ def render_weather_dashboard():
     st.title("🌤️ Weather Dashboard")
 
     with st.spinner("Fetching Live Weather..."):
-        live_data = get_live_data()
-        live_weather = live_data["weather"]
+        live_weather = get_weather_dashboard_data()
 
     with st.expander("🌤️ Weather Forecast", expanded=True):
         t1, t2 = st.tabs(["36-Hour Detail", "5-Day Outlook"])
