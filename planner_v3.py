@@ -820,7 +820,7 @@ def render_weather_dashboard():
                         for x in periods[:3]:
                             txt = x["detailedForecast"]
                             precip_clean = format_precip_text(txt)
-                            st.caption(f"**{x['name']}**: {x['temperature']}°F. {x['shortForecast']}\\n*Wind: {x.get('windSpeed')} | {precip_clean}*")
+                            st.caption(f"**{x['name']}**: {x['temperature']}°F. {x['shortForecast']}\n*Wind: {x.get('windSpeed')} | {precip_clean}*")
                     else:
                         st.caption("No Data")
 
