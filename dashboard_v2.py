@@ -675,5 +675,84 @@ def render_coastal_dashboard():
         filters_dict = {"regions": sel_regions, "status": sel_conds}
         render_coastal_map(data, filters_dict)
 
+
+def render_live_gauges():
+    """Standalone live-gauge view using the dashboard's existing data pipeline."""
+    st.title("📡 Live River Gauges")
+    st.caption("Current readings from the rivers configured in the Coastal Dashboard.")
+
+    data = get_dashboard_data_v3()
+    entries_by_name = {
+        item["spec"]["Name"]: item
+        for region_entries in data.values()
+        for item in region_entries
+    }
+
+    display_regions = {
+        "California North Coast & Klamath-Trinity": [
+            "Smith (Jed)", "Eel (Main)", "S.F. Eel", "Van Duzen",
+            "Redwood Cr.", "Mad River", "Mattole"
+        ],
+        "Oregon Southwest & South Coast": [
+            "Chetco", "Elk River", "Sixes", "Winchuck", "Pistol",
+            "Illinois", "Rogue (Agness)", "Floras/New"
+        ],
+        "Oregon Mid Coast": [
+            "Umpqua (Main)", "N. Umpqua", "Coquille (S.F.)",
+            "Coquille (N.F.)", "Coquille (Main)", "Coos/Millicoma", "Tenmile"
+        ],
+        "California Mendocino, Sonoma & Central Coast, Oregon North Coast": [
+            "Navarro", "Gualala", "Garcia", "Siuslaw", "Alsea", "Siletz",
+            "Nestucca", "Trask", "Wilson", "Nehalem", "N.F. Nehalem", "Necanicum"
+        ],
+        "WA Coast": ["Willapa", "Satsop", "Wynoochee", "Humptulips"],
+        "OP": ["Quinault", "Queets", "Hoh", "Bogachiel", "Calawah", "Sol Duc"]
+    }
+
+    for region_name, river_names in display_regions.items():
+        with st.expander(region_name, expanded=False):
+            cols = st.columns(3)
+            for index, river_name in enumerate(river_names):
+                item = entries_by_name.get(river_name)
+                with cols[index % 3]:
+                    if item is None:
+                        st.markdown(f"**{river_name}**")
+                        st.caption("Not configured")
+                        continue
+
+                    spec = item["spec"]
+                    gauge = item.get("gauge_used", {})
+                    gauge_defs = spec.get("Gauges", [])
+                    no_gauge_configured = not gauge_defs or all(
+                        g.get("ID") == "NO_GAUGE" for g in gauge_defs
+                    )
+                    unit = "ft" if gauge.get("P") == "00065" else "cfs"
+
+                    if item.get("last_val") is not None:
+                        st.metric(river_name, f"{item['last_val']:,.2f} {unit}")
+                    else:
+                        st.markdown(f"**{river_name}**")
+                        st.caption(
+                            "No gauge configured" if no_gauge_configured
+                            else "No current reading"
+                        )
+
+                    if item.get("is_proxy"):
+                        st.caption(f"Proxy reading: {gauge.get('Name_Proxy', 'neighboring gauge')}")
+                    elif item.get("last_val") is not None:
+                        st.caption(f"{gauge.get('Source', item.get('source', 'Gauge'))} • Updated {item.get('time_str', 'time unavailable')}")
+
+                    gauge_id = gauge.get("ID")
+                    gauge_source = gauge.get("Source")
+                    if gauge_id and gauge_id != "NO_GAUGE":
+                        if gauge_source == "CDEC":
+                            gauge_url = f"https://cdec.water.ca.gov/dynamicapp/QueryF?s={gauge_id}"
+                            link_label = "Open CDEC gauge"
+                        else:
+                            gauge_url = f"https://waterdata.usgs.gov/monitoring-location/{gauge_id}"
+                            link_label = "Open USGS gauge"
+                        st.markdown(f"[{link_label}]({gauge_url})")
+
+
 if __name__ == "__main__":
     render_coastal_dashboard()
