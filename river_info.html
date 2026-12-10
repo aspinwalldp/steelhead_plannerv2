@@ -17,9 +17,14 @@ input,select{background:#0f1a1b;color:var(--text);border:1px solid #405554;borde
 .layout{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(460px,1.45fr);gap:14px;align-items:start}
 .leftstack{display:grid;gap:14px;align-content:start}
 #riverMap{height:470px;min-height:360px;border-bottom:1px solid var(--line)}
-.mapwrap{background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden}
-.maphead{padding:12px 16px;border-bottom:1px solid var(--line);font-size:12px;font-weight:650;display:flex;justify-content:space-between}
+.mapwrap{background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden;margin-top:14px}
+.maphead{padding:12px 16px;border-bottom:1px solid var(--line);font-size:12px;font-weight:650;display:flex;justify-content:space-between;cursor:pointer;list-style:none}
+.maphead::-webkit-details-marker{display:none}
+.maphead:after{content:"＋";color:var(--muted)}
+.mapwrap[open] .maphead:after{content:"−"}
 .maphead small{color:var(--muted);font-weight:400}
+.mapwrap:not([open]) .maphead{border-bottom:0}
+.mapwrap #riverMap{height:470px}
 .locationpanel .items,.listpanel .items{max-height:390px}
 .detail{min-height:0}
 .detailbody{padding:16px 18px}
@@ -44,10 +49,7 @@ input,select{background:#0f1a1b;color:var(--text);border:1px solid #405554;borde
 .footer{color:#80958b;font-size:10px;margin:18px 2px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.items{max-height:360px}.top{align-items:flex-start;flex-direction:column}.shell{padding:20px 14px}.grid2{grid-template-columns:1fr}}
 
-.info summary{display:block;cursor:pointer;list-style:none;color:var(--accent);font-size:9px;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
-.info summary::-webkit-details-marker{display:none}
-.info summary:after{content:"＋";float:right;color:var(--muted)}
-.info[open] summary:after{content:"−"}
+.info label{display:block;color:var(--accent);font-size:9px;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
 .info p{margin:8px 0 0;color:#d6dfd9;font-size:11px;white-space:pre-wrap}
 </style></head>
 <body>
@@ -72,8 +74,8 @@ input,select{background:#0f1a1b;color:var(--text);border:1px solid #405554;borde
 <section class="listpanel"><div class="panelhead"><b>River registry</b><small id="count">91 rivers</small></div><div class="items" id="items"></div></section>
 </div>
 <div>
-<div class="mapwrap"><div class="maphead"><span>Map</span><small>Select a marker or list item</small></div><div id="riverMap"></div></div>
 <section class="detail" id="detail"><div class="panelhead"><b>Selected location</b><small>NOTES</small></div><div class="detailbody" id="detailbody"></div></section>
+<details class="mapwrap" id="mapPanel"><summary class="maphead"><span>Map</span><small>Select to expand map</small></summary><div id="riverMap"></div></details>
 </div>
 </div>
 <div class="footer"><span>Updated Nov 30, 2026</span></div>
@@ -90,6 +92,9 @@ const isTitoLocation=r=>/^(Eel|Van Duzen) - /.test(r.profileKey||"");
 const isNamedLocation=r=>isTitoLocation(r)||/^(Eel River|Van Duzen River) - /.test(r.name||"");
 const map=L.map('riverMap',{scrollWheelZoom:true}).setView([40.4,-123.9],8);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+document.getElementById('mapPanel').addEventListener('toggle',()=>{
+ if(document.getElementById('mapPanel').open)setTimeout(()=>map.invalidateSize(),80);
+});
 const markers=new Map();
 let selected=0;
 function coords(r){
@@ -144,7 +149,19 @@ function render(){
  const selectedRegions=[...document.querySelectorAll('#regionFilters input:checked')].map(el=>el.value);
  const matches=r=>(!selectedRegions.length||selectedRegions.includes(r.region))&&((r.name+" "+r.description+" "+r.region+" "+(r.sourceDescriptions||[]).join(" ")).toLowerCase().includes(q));
  const locations=locationRecords().filter(matches);
- const rivers=riverRecords().filter(matches);
+ const borderDistance=r=>{
+  if(!["NorCal","Southern Oregon"].includes(r.region))return null;
+  const ll=coords(r);
+  if(!ll||ll[1]<-125||ll[1]>-122.5)return null;
+  return Math.abs(ll[0]-42);
+ };
+ const rivers=riverRecords().filter(matches).sort((a,b)=>{
+  const da=borderDistance(a),db=borderDistance(b);
+  if(da===null&&db===null)return a.index-b.index;
+  if(da===null)return 1;
+  if(db===null)return -1;
+  return da-db||a.index-b.index;
+ });
  if(!locations.some(r=>r.index===selected)&&!rivers.some(r=>r.index===selected)){
   if(locations.length)selected=locations[0].index;else if(rivers.length)selected=rivers[0].index;
  }
@@ -162,9 +179,9 @@ function showDetail(r){
  document.getElementById('detail').querySelector('.panelhead').innerHTML='<b>'+esc(isNamedLocation(r)?'Selected fishing location':'Selected river')+'</b><small>NOTES</small>';
  detail.innerHTML='<div class="region">'+esc(r.region)+'</div><h2>'+esc(cleanName(r.name))+'</h2>'+
  '<div class="grid2">'+
- '<details class="info" open><summary>Notes</summary><p>'+esc(d.approach||'No notes supplied.')+'</p></details>'+
- '<details class="info"><summary>Access</summary><p>'+esc(d.access||'No access notes supplied.')+'</p></details>'+
- '<details class="info"><summary>Source</summary><p>'+esc(d.source||'River registry notes')+'</p></details>'+
+ '<div class="info"><label>Notes</label><p>'+esc(d.approach||'No notes supplied.')+'</p></div>'+
+ '<div class="info"><label>Access</label><p>'+esc(d.access||'No access notes supplied.')+'</p></div>'+
+ '<div class="info"><label>Source</label><p>'+esc(d.source||'River registry notes')+'</p></div>'+
  '</div>'+(isNamedLocation(r)&&!ll?'<div class="unmapped">No confirmed map coordinate in the current data.</div>':'');
 }
 function cleanName(s){
