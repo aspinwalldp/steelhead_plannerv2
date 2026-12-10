@@ -74,12 +74,12 @@ def render_home():
     st.markdown("---")
     g1, g2 = st.columns(2)
     with g1:
-        st.info("📡 **Live River Gauges**\\n\\nCurrent gauge readings for all configured rivers, grouped by region.")
+        st.info("📡 **Live River Gauges**\n\nCurrent gauge readings for all configured rivers, grouped by region.")
         if st.button("Open Live River Gauges"):
             st.session_state.page = "gauges"
             st.rerun()
     with g2:
-        st.info("🌤️ **Weather Dashboard**\\n\\nThe Trip Planner weather conditions in a standalone view.")
+        st.info("🌤️ **Weather Dashboard**\n\nThe Trip Planner weather conditions in a standalone view.")
         if st.button("Open Weather Dashboard"):
             st.session_state.page = "weather"
             st.rerun()
