@@ -23,17 +23,19 @@ if "page" not in st.session_state:
 # --- IMPORTS ---
 # Using try-except blocks to allow safe fallbacks if files are missing during dev
 try:
-    from dashboard_v2 import render_coastal_dashboard
+    from dashboard_v2 import render_coastal_dashboard, render_live_gauges
 except ImportError as e:
     st.error(f"Error importing dashboard_v2: {e}")
     def render_coastal_dashboard(): st.warning("Dashboard V2 unavailable")
+    def render_live_gauges(): st.warning("Live River Gauges unavailable")
 
 try:
     # STRICTLY import from planner_v3 as requested
-    from planner_v3 import render_planner 
+    from planner_v3 import render_planner, render_weather_dashboard
 except ImportError as e:
     st.error(f"Error importing planner_v3: {e}")
     def render_planner(): st.warning("Planner V3 unavailable - check if planner_v3.py exists")
+    def render_weather_dashboard(): st.warning("Weather Dashboard unavailable")
 
 # --- HOME SCREEN ---
 def render_home():
@@ -69,42 +71,57 @@ def render_home():
             st.session_state.page = "winter_timing"
             st.rerun()
 
+    st.markdown("---")
+    g1, g2 = st.columns(2)
+    with g1:
+        st.info("📡 **Live River Gauges**\\n\\nCurrent gauge readings for all configured rivers, grouped by region.")
+        if st.button("Open Live River Gauges"):
+            st.session_state.page = "gauges"
+            st.rerun()
+    with g2:
+        st.info("🌤️ **Weather Dashboard**\\n\\nThe Trip Planner weather conditions in a standalone view.")
+        if st.button("Open Weather Dashboard"):
+            st.session_state.page = "weather"
+            st.rerun()
+
+def render_page_navigation(current_page):
+    pages = [
+        ("home", "Home"),
+        ("dashboard", "Coastal Dashboard"),
+        ("planner", "Trip Planner"),
+        ("gauges", "Live River Gauges"),
+        ("weather", "Weather Dashboard"),
+        ("river_info", "River Info"),
+        ("river_map", "River Map"),
+        ("winter_timing", "Swinging Info")
+    ]
+    destinations = [page for page in pages if page[0] != current_page]
+    for start in range(0, len(destinations), 4):
+        cols = st.columns(4)
+        for col, (page_id, label) in zip(cols, destinations[start:start + 4]):
+            with col:
+                if st.button(label, use_container_width=True, key=f"nav_{current_page}_{page_id}"):
+                    st.session_state.page = page_id
+                    st.rerun()
+    st.divider()
+
 # --- MAIN ROUTING ---
 if st.session_state.page == "home":
     render_home()
+else:
+    render_page_navigation(st.session_state.page)
 
-elif st.session_state.page == "dashboard":
-    if st.button("← Home"):
-        st.session_state.page = "home"
-        st.rerun()
-    render_coastal_dashboard()
-
-elif st.session_state.page == "planner":
-    if st.button("← Home"):
-        st.session_state.page = "home"
-        st.rerun()
-    render_planner()
-
-elif st.session_state.page in ("river_info", "river_map", "winter_timing"):
-    nav_home, nav_switch, _ = st.columns([1, 1, 5])
-    with nav_home:
-        if st.button("← Home"):
-            st.session_state.page = "home"
-            st.rerun()
-    with nav_switch:
-        if st.session_state.page == "river_info":
-            switch_label, switch_page = "River Map", "river_map"
-        elif st.session_state.page == "river_map":
-            switch_label, switch_page = "River List", "river_info"
-        else:
-            switch_label, switch_page = "River Info", "river_info"
-        if st.button(switch_label):
-            st.session_state.page = switch_page
-            st.rerun()
-
-    if st.session_state.page == "river_info":
+    if st.session_state.page == "dashboard":
+        render_coastal_dashboard()
+    elif st.session_state.page == "planner":
+        render_planner()
+    elif st.session_state.page == "gauges":
+        render_live_gauges()
+    elif st.session_state.page == "weather":
+        render_weather_dashboard()
+    elif st.session_state.page == "river_info":
         render_rivers()
     elif st.session_state.page == "river_map":
         render_river_map()
-    else:
+    elif st.session_state.page == "winter_timing":
         render_winter_timing()
