@@ -186,7 +186,8 @@ def get_live_data():
         ("Brookings", 42.05, -124.27), 
         ("Coos Bay", 43.36, -124.21),
         ("Tillamook", 45.45, -123.84),
-        ("Forks", 47.95, -124.38)
+        ("Forks", 47.95, -124.38),
+        ("Reedsport, OR", 43.70, -124.09)
     ]
     try:
         # Use a self-contained event loop for each cached data refresh.
@@ -793,3 +794,46 @@ def render_planner():
                             precip_clean = format_precip_text(txt)
                             st.caption(f"**{x['name']}**: {x['temperature']}°F. {x['shortForecast']} {precip_clean}")
                     else: st.caption("No Data")
+
+def render_weather_dashboard():
+    """Standalone weather page reusing the Trip Planner's existing NWS data and formatting."""
+    st.title("🌤️ Weather Dashboard")
+
+    with st.spinner("Fetching Live Weather..."):
+        live_data = get_live_data()
+        live_weather = live_data["weather"]
+
+    with st.expander("🌤️ Weather Forecast", expanded=True):
+        t1, t2 = st.tabs(["36-Hour Detail", "5-Day Outlook"])
+        display_locs = [
+            "Pyramid", "Eureka", "Crescent City", "Brookings",
+            "Coos Bay", "Tillamook", "Forks", "Reedsport, OR"
+        ]
+
+        with t1:
+            cols = st.columns(3)
+            for i, name in enumerate(display_locs):
+                periods = live_weather.get(name, [])
+                with cols[i % 3]:
+                    st.markdown(f"**{name}**")
+                    if periods:
+                        for x in periods[:3]:
+                            txt = x["detailedForecast"]
+                            precip_clean = format_precip_text(txt)
+                            st.caption(f"**{x['name']}**: {x['temperature']}°F. {x['shortForecast']}\\n*Wind: {x.get('windSpeed')} | {precip_clean}*")
+                    else:
+                        st.caption("No Data")
+
+        with t2:
+            cols = st.columns(3)
+            for i, name in enumerate(display_locs):
+                periods = live_weather.get(name, [])
+                with cols[i % 3]:
+                    st.markdown(f"**{name}**")
+                    if periods:
+                        for x in periods[:10:2]:
+                            txt = x["detailedForecast"]
+                            precip_clean = format_precip_text(txt)
+                            st.caption(f"**{x['name']}**: {x['temperature']}°F. {x['shortForecast']} {precip_clean}")
+                    else:
+                        st.caption("No Data")
