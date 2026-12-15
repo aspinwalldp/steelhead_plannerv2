@@ -710,11 +710,11 @@ def render_live_gauges():
     }
 
     for region_name, river_names in display_regions.items():
-        with st.expander(region_name, expanded=False):
-            cols = st.columns(3)
-            for index, river_name in enumerate(river_names):
-                item = entries_by_name.get(river_name)
-                with cols[index % 3]:
+        cols = st.columns(2)
+        for index, river_name in enumerate(river_names):
+            item = entries_by_name.get(river_name)
+            with cols[index % 2]:
+                with st.container(border=True):
                     if item is None:
                         st.markdown(f"**{river_name}**")
                         st.caption("Not configured")
@@ -730,6 +730,19 @@ def render_live_gauges():
 
                     if item.get("last_val") is not None:
                         st.metric(river_name, f"{item['last_val']:,.2f} {unit}")
+                        series = item.get("series", [])
+                        if len(series) >= 2:
+                            chart_data = pd.DataFrame(series, columns=["Time", "Reading"])
+                            chart_data["Time"] = pd.to_datetime(chart_data["Time"])
+                            chart_data = chart_data.set_index("Time")
+                            st.line_chart(
+                                chart_data,
+                                y="Reading",
+                                height=150,
+                                use_container_width=True,
+                            )
+                        else:
+                            st.caption("Not enough recent observations to draw a graph.")
                     else:
                         st.markdown(f"**{river_name}**")
                         st.caption(
