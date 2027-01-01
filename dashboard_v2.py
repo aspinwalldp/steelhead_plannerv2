@@ -430,7 +430,7 @@ async def process_single_river(session, region, spec, usgs_cache):
     gauges = spec.get("Gauges", [])
     result = {
         "spec": spec, "region": region, "last_val": None, "series": [],
-        "source": "none", "icon": "🚫", "timestamp": None,
+        "source": "none", "icon": "🚫", "timestamp": None,, "data_errors": [],
         "storm_eta": None, "is_modeled": False, "is_proxy": False,
         "nws_peak": None, "forecast_36hr": None, "nws_raw": [], 
         "scores": {"now": 0.0, "48h": 0.0, "96h": 0.0}
@@ -444,11 +444,9 @@ async def process_single_river(session, region, spec, usgs_cache):
         if source == "USGS":
             usgs_data = usgs_cache.get((str(g["ID"]), str(g["P"])), {"value": [], "error": "USGS data was not included in the batch request."})
             if usgs_data["value"]:
-                for v in usgs_data["value"]:
-                    try:
-                        ts = dt.datetime.strptime(v["dateTime"][:19], "%Y-%m-%dT%H:%M:%S")
-                        series.append((ts, float(v["value"])))
-                    except: continue
+                series = usgs_data["value"]
+            elif usgs_data.get("error"):
+                result["data_errors"].append(usgs_data["error"])
         elif source == "CDEC":
             series = await coastal_fetch_cdec_async(session, g["ID"])
 
