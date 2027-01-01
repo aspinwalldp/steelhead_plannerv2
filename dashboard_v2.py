@@ -476,7 +476,7 @@ async def process_single_river(session, region, spec, usgs_cache):
     hours = coastal_time_since_peak(result["series"])
     
     # Calculate Scores (Fix applied here: Pass series explicitly)
-    result["scores"]["now"] = coastal_score(result["last_val"], spec, trend_text, result["series"])
+    result["scores"]["now"] = coastal_score(result["last_val"], spec, trend_text, result["series"]) if result["last_val"] is not None else 0.0
     for lead in [48, 96]:
         f_val, f_trend = predict_future_state(result["nws_raw"], lead)
         # Future scores don't use 'series' history, so we pass None implicitly or explicitly
@@ -491,22 +491,18 @@ async def process_single_river(session, region, spec, usgs_cache):
         hydro_insight = f"Proxy gauge: {result['source']} • not scored against {spec['Name']} targets"
         spark = coastal_make_sparkline_html(result["series"])
     elif result["last_val"] is None:
+        # Missing gauge observations are unknown, never evidence of low flow.
+        # NOAA precipitation forecasts cannot establish current river stage or discharge.
+        result["scores"]["now"] = 0.0
+        cond_text, cond_color = "no data", "#E0E0E0"
+        storm_cycle = ("Unknown", "⚠️", "#E0E0E0")
         if result["data_errors"]:
-            cond_text, cond_color = "no data", "#E0E0E0"
-            storm_cycle = ("Unknown", "⚠️", "#E0E0E0")
             hydro_insight = "⚠️ " + " | ".join(result["data_errors"][:2])
-            spark = "<span style='color:#999; font-size:0.8em;'>-- Data unavailable --</span>"
+        elif not gauges or all(g.get("ID") == "NO_GAUGE" for g in gauges):
+            hydro_insight = "No gauge configured • current river conditions unknown"
         else:
-            result.update({
-                "is_modeled": True, "source": "NOAA Forecast", "icon": "🧪", "timestamp": dt.datetime.now()
-            })
-            if eta_hours is not None and eta_hours < 24:
-                cond_text, cond_color, trend_text = "likely high", "#FFCC80", "↑ rising?"
-                storm_cycle, hydro_insight = ("Rising", "🌧️", "#FFCDD2"), f"🌧️ Storm in {eta_hours}h • Likely rising"
-            else:
-                cond_text, cond_color, trend_text = "likely low", "#FFEB3B", "↔ stable"
-                storm_cycle, hydro_insight = ("Low/Clear", "💧", "#BBDEFB"), "💧 No rain forecast • Modeled"
-            spark = "<span style='color:#999; font-size:0.8em;'>-- Modeled --</span>"
+            hydro_insight = "No current gauge reading • river conditions unknown"
+        spark = "<span style='color:#999; font-size:0.8em;'>-- Current conditions unknown --</span>"
     else:
         cond_text, cond_color = coastal_get_condition(result["last_val"], spec, trend_text, hours)
         storm_cycle = coastal_storm_cycle(trend_text, hours)
