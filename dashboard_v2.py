@@ -430,7 +430,7 @@ async def process_single_river(session, region, spec, usgs_cache):
     gauges = spec.get("Gauges", [])
     result = {
         "spec": spec, "region": region, "last_val": None, "series": [],
-        "source": "none", "icon": "🚫", "timestamp": None,, "data_errors": [],
+        "source": "none", "icon": "🚫", "timestamp": None, "data_errors": [],
         "storm_eta": None, "is_modeled": False, "is_proxy": False,
         "nws_peak": None, "forecast_36hr": None, "nws_raw": [], 
         "scores": {"now": 0.0, "48h": 0.0, "96h": 0.0}
