@@ -99,55 +99,93 @@ def load_coastal_region_specs():
 # 2. ASYNC DATA FETCHING (MULTI-SOURCE + NOAA FORECASTS)
 # ============================================================
 
-async def coastal_fetch_usgs_async(session, site_id, param):
-    """Fetch the latest three days of USGS instantaneous data from the modern API."""
-    url = "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items"
-    params = {
-        "f": "json",
-        "monitoring_location_id": f"USGS-{site_id}",
-        "parameter_code": str(param),
-        "time": "PT72H",
-        "limit": 10000,
+async def coastal_fetch_usgs_batch_async(session, gauge_requests):
+    """Fetch three days of USGS observations for all configured sites in one batched request."""
+    results = {
+        (str(site_id), str(param)): {"value": []}
+        for site_id, param in gauge_requests
     }
+    if not results:
+        return results
+
+    site_ids = sorted({f"USGS-{site_id}" for site_id, _ in gauge_requests})
+    parameter_codes = sorted({str(param) for _, param in gauge_requests})
+    query = {
+        "op": "and",
+        "args": [
+            {"op": "in", "args": [{"property": "monitoring_location_id"}, site_ids]},
+            {"op": "in", "args": [{"property": "parameter_code"}, parameter_codes]},
+        ],
+    }
+    url = "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items?f=json&time=PT72H&limit=20000"
+    headers = {
+        "Content-Type": "application/query-cql-json",
+        "Accept": "application/geo+json",
+    }
+
     try:
-        async with session.get(url, params=params, timeout=20) as response:
+        async with session.post(url, json=query, headers=headers, timeout=45) as response:
             if response.status != 200:
                 detail = (await response.text())[:240].replace("\\n", " ")
+                error = f"USGS API returned HTTP {response.status}" + (f": {detail}" if detail else "")
                 return {
-                    "value": [],
-                    "error": f"USGS API returned HTTP {response.status}"
-                    + (f": {detail}" if detail else ""),
+                    key: {"value": [], "error": error}
+                    for key in results
                 }
             data = await response.json()
-            features = data.get("features", [])
-            series = []
-            for feature in features:
+
+        pages = [data]
+        next_url = next(
+            (link.get("href") for link in data.get("links", []) if link.get("rel") == "next"),
+            None,
+        )
+        while next_url:
+            async with session.get(next_url, headers={"Accept": "application/geo+json"}, timeout=45) as response:
+                if response.status != 200:
+                    detail = (await response.text())[:240].replace("\\n", " ")
+                    raise RuntimeError(f"USGS pagination returned HTTP {response.status}: {detail}")
+                page = await response.json()
+            pages.append(page)
+            next_url = next(
+                (link.get("href") for link in page.get("links", []) if link.get("rel") == "next"),
+                None,
+            )
+
+        for page in pages:
+            for feature in page.get("features", []):
                 properties = feature.get("properties") or feature
+                location_id = str(properties.get("monitoring_location_id", ""))
+                site_id = location_id.removeprefix("USGS-")
+                parameter_code = str(properties.get("parameter_code", ""))
+                key = (site_id, parameter_code)
+                if key not in results:
+                    continue
                 timestamp = properties.get("time")
                 raw_value = properties.get("value")
                 if timestamp is None or raw_value is None:
                     continue
                 try:
-                    ts = dt.datetime.fromisoformat(
-                        str(timestamp).replace("Z", "+00:00")
-                    )
+                    ts = dt.datetime.fromisoformat(str(timestamp).replace("Z", "+00:00"))
                     value = float(raw_value)
                     if np.isfinite(value):
-                        series.append((ts, value))
+                        results[key]["value"].append((ts, value))
                 except (TypeError, ValueError):
                     continue
 
-            series.sort(key=lambda point: point[0])
-            if not series:
-                return {
-                    "value": [],
-                    "error": "USGS returned no observations for this site/parameter in the last 72 hours.",
-                }
-            return {"value": series}
+        for key, result in results.items():
+            result["value"].sort(key=lambda point: point[0])
+            if not result["value"]:
+                result["error"] = "USGS returned no observations for this site/parameter in the last 72 hours."
+        return results
     except asyncio.TimeoutError:
-        return {"value": [], "error": "USGS API request timed out after 20 seconds."}
+        error = "USGS batch request timed out after 45 seconds."
     except Exception as exc:
-        return {"value": [], "error": f"USGS API request failed: {type(exc).__name__}: {exc}"}
+        error = f"USGS batch request failed: {type(exc).__name__}: {exc}"
+
+    return {
+        key: {"value": [], "error": error}
+        for key in results
+    }
 async def coastal_fetch_cdec_async(session, station_id, sensor_id="20"):
     """Async CDEC fetcher (California)."""
     try:
@@ -388,11 +426,11 @@ def coastal_storm_cycle(trend_text, hours_since_peak):
 # 4. ORCHESTRATION (THE ASYNC LOOP)
 # ============================================================
 
-async def process_single_river(session, region, spec):
+async def process_single_river(session, region, spec, usgs_cache):
     gauges = spec.get("Gauges", [])
     result = {
         "spec": spec, "region": region, "last_val": None, "series": [],
-        "source": "none", "icon": "🚫", "timestamp": None, "data_errors": [],
+        "source": "none", "icon": "🚫", "timestamp": None,
         "storm_eta": None, "is_modeled": False, "is_proxy": False,
         "nws_peak": None, "forecast_36hr": None, "nws_raw": [], 
         "scores": {"now": 0.0, "48h": 0.0, "96h": 0.0}
@@ -404,11 +442,13 @@ async def process_single_river(session, region, spec):
         is_proxy_gauge = g.get("Is_Proxy", False)
 
         if source == "USGS":
-            usgs_data = await coastal_fetch_usgs_async(session, g["ID"], g["P"])
+            usgs_data = usgs_cache.get((str(g["ID"]), str(g["P"])), {"value": [], "error": "USGS data was not included in the batch request."})
             if usgs_data["value"]:
-                series = usgs_data["value"]
-            elif usgs_data.get("error"):
-                result["data_errors"].append(usgs_data["error"])
+                for v in usgs_data["value"]:
+                    try:
+                        ts = dt.datetime.strptime(v["dateTime"][:19], "%Y-%m-%dT%H:%M:%S")
+                        series.append((ts, float(v["value"])))
+                    except: continue
         elif source == "CDEC":
             series = await coastal_fetch_cdec_async(session, g["ID"])
 
@@ -486,13 +526,25 @@ async def process_single_river(session, region, spec):
 
 async def fetch_all_data():
     specs = load_coastal_region_specs()
-    tasks = []
+    gauge_requests = {
+        (str(g["ID"]), str(g["P"]))
+        for rivers in specs.values()
+        for river in rivers
+        for g in river.get("Gauges", [])
+        if g.get("Source", "USGS") == "USGS" and g.get("ID") != "NO_GAUGE"
+    }
     async with aiohttp.ClientSession(connector=aiohttp.TCPConnector(ssl=False)) as session:
-        for region, rivers in specs.items():
-            for r in rivers: tasks.append(process_single_river(session, region, r))
+        usgs_cache = await coastal_fetch_usgs_batch_async(session, gauge_requests)
+        tasks = [
+            process_single_river(session, region, river, usgs_cache)
+            for region, rivers in specs.items()
+            for river in rivers
+        ]
         flat_results = await asyncio.gather(*tasks)
-    grouped = {r: [] for r in specs.keys()}
-    for res in flat_results: grouped[res["region"]].append(res)
+
+    grouped = {region: [] for region in specs.keys()}
+    for result in flat_results:
+        grouped[result["region"]].append(result)
     return grouped
 
 # Renamed to force cache invalidation
