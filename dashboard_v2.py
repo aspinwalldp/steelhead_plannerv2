@@ -100,25 +100,54 @@ def load_coastal_region_specs():
 # ============================================================
 
 async def coastal_fetch_usgs_async(session, site_id, param):
-    """Async USGS fetcher."""
+    """Fetch the latest three days of USGS instantaneous data from the modern API."""
+    url = "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items"
+    params = {
+        "f": "json",
+        "monitoring_location_id": f"USGS-{site_id}",
+        "parameter_code": str(param),
+        "time": "PT72H",
+        "limit": 10000,
+    }
     try:
-        url = "https://waterservices.usgs.gov/nwis/iv/"
-        params = {
-            "format": "json",
-            "sites": site_id,
-            "parameterCd": param,
-            "period": "P3D", 
-            "siteStatus": "all"
-        }
-        async with session.get(url, params=params, timeout=8) as response:
-            if response.status != 200: return {"value": []}
+        async with session.get(url, params=params, timeout=20) as response:
+            if response.status != 200:
+                detail = (await response.text())[:240].replace("\\n", " ")
+                return {
+                    "value": [],
+                    "error": f"USGS API returned HTTP {response.status}"
+                    + (f": {detail}" if detail else ""),
+                }
             data = await response.json()
-            if "value" not in data or not data["value"]["timeSeries"]:
-                return {"value": []}
-            return {"value": data["value"]["timeSeries"][0]["values"][0]["value"]}
-    except Exception:
-        return {"value": []}
+            features = data.get("features", [])
+            series = []
+            for feature in features:
+                properties = feature.get("properties") or feature
+                timestamp = properties.get("time")
+                raw_value = properties.get("value")
+                if timestamp is None or raw_value is None:
+                    continue
+                try:
+                    ts = dt.datetime.fromisoformat(
+                        str(timestamp).replace("Z", "+00:00")
+                    )
+                    value = float(raw_value)
+                    if np.isfinite(value):
+                        series.append((ts, value))
+                except (TypeError, ValueError):
+                    continue
 
+            series.sort(key=lambda point: point[0])
+            if not series:
+                return {
+                    "value": [],
+                    "error": "USGS returned no observations for this site/parameter in the last 72 hours.",
+                }
+            return {"value": series}
+    except asyncio.TimeoutError:
+        return {"value": [], "error": "USGS API request timed out after 20 seconds."}
+    except Exception as exc:
+        return {"value": [], "error": f"USGS API request failed: {type(exc).__name__}: {exc}"}
 async def coastal_fetch_cdec_async(session, station_id, sensor_id="20"):
     """Async CDEC fetcher (California)."""
     try:
@@ -363,7 +392,7 @@ async def process_single_river(session, region, spec):
     gauges = spec.get("Gauges", [])
     result = {
         "spec": spec, "region": region, "last_val": None, "series": [],
-        "source": "none", "icon": "🚫", "timestamp": None,
+        "source": "none", "icon": "🚫", "timestamp": None, "data_errors": [],
         "storm_eta": None, "is_modeled": False, "is_proxy": False,
         "nws_peak": None, "forecast_36hr": None, "nws_raw": [], 
         "scores": {"now": 0.0, "48h": 0.0, "96h": 0.0}
@@ -377,11 +406,9 @@ async def process_single_river(session, region, spec):
         if source == "USGS":
             usgs_data = await coastal_fetch_usgs_async(session, g["ID"], g["P"])
             if usgs_data["value"]:
-                for v in usgs_data["value"]:
-                    try:
-                        ts = dt.datetime.strptime(v["dateTime"][:19], "%Y-%m-%dT%H:%M:%S")
-                        series.append((ts, float(v["value"])))
-                    except: continue
+                series = usgs_data["value"]
+            elif usgs_data.get("error"):
+                result["data_errors"].append(usgs_data["error"])
         elif source == "CDEC":
             series = await coastal_fetch_cdec_async(session, g["ID"])
 
@@ -426,16 +453,22 @@ async def process_single_river(session, region, spec):
         hydro_insight = f"Proxy gauge: {result['source']} • not scored against {spec['Name']} targets"
         spark = coastal_make_sparkline_html(result["series"])
     elif result["last_val"] is None:
-        result.update({
-            "is_modeled": True, "source": "NOAA Forecast", "icon": "🧪", "timestamp": dt.datetime.now()
-        })
-        if eta_hours is not None and eta_hours < 24:
-            cond_text, cond_color, trend_text = "likely high", "#FFCC80", "↑ rising?"
-            storm_cycle, hydro_insight = ("Rising", "🌧️", "#FFCDD2"), f"🌧️ Storm in {eta_hours}h • Likely rising"
+        if result["data_errors"]:
+            cond_text, cond_color = "no data", "#E0E0E0"
+            storm_cycle = ("Unknown", "⚠️", "#E0E0E0")
+            hydro_insight = "⚠️ " + " | ".join(result["data_errors"][:2])
+            spark = "<span style='color:#999; font-size:0.8em;'>-- Data unavailable --</span>"
         else:
-            cond_text, cond_color, trend_text = "likely low", "#FFEB3B", "↔ stable"
-            storm_cycle, hydro_insight = ("Low/Clear", "💧", "#BBDEFB"), "💧 No rain forecast • Modeled"
-        spark = "<span style='color:#999; font-size:0.8em;'>-- Modeled --</span>"
+            result.update({
+                "is_modeled": True, "source": "NOAA Forecast", "icon": "🧪", "timestamp": dt.datetime.now()
+            })
+            if eta_hours is not None and eta_hours < 24:
+                cond_text, cond_color, trend_text = "likely high", "#FFCC80", "↑ rising?"
+                storm_cycle, hydro_insight = ("Rising", "🌧️", "#FFCDD2"), f"🌧️ Storm in {eta_hours}h • Likely rising"
+            else:
+                cond_text, cond_color, trend_text = "likely low", "#FFEB3B", "↔ stable"
+                storm_cycle, hydro_insight = ("Low/Clear", "💧", "#BBDEFB"), "💧 No rain forecast • Modeled"
+            spark = "<span style='color:#999; font-size:0.8em;'>-- Modeled --</span>"
     else:
         cond_text, cond_color = coastal_get_condition(result["last_val"], spec, trend_text, hours)
         storm_cycle = coastal_storm_cycle(trend_text, hours)
@@ -745,10 +778,13 @@ def render_live_gauges():
                             st.caption("Not enough recent observations to draw a graph.")
                     else:
                         st.markdown(f"**{river_name}**")
-                        st.caption(
-                            "No gauge configured" if no_gauge_configured
-                            else "No current reading"
-                        )
+                        if no_gauge_configured:
+                            st.caption("No gauge configured")
+                        elif item.get("data_errors"):
+                            for error in item["data_errors"]:
+                                st.error(error)
+                        else:
+                            st.caption("No current reading")
 
                     if item.get("is_proxy"):
                         st.caption(f"Proxy reading: {gauge.get('Name_Proxy', 'neighboring gauge')}")
