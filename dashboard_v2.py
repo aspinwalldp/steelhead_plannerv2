@@ -155,7 +155,7 @@ async def coastal_fetch_usgs_batch_async(session, gauge_requests):
             for feature in page.get("features", []):
                 properties = feature.get("properties") or feature
                 location_id = str(properties.get("monitoring_location_id", ""))
-                site_id = location_id.removeprefix("USGS-")
+                site_id = location_id[5:] if location_id.startswith("USGS-") else location_id
                 parameter_code = str(properties.get("parameter_code", ""))
                 key = (site_id, parameter_code)
                 if key not in results:
