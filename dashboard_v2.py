@@ -166,7 +166,7 @@ async def coastal_fetch_cdec_async(session, station_id, sensor_id="20"):
             series = []
             for line in lines:
                 parts = line.split(",")
-                if len(parts) < 6: continue
+                if len(parts) < 7: continue
                 try:
                     date_str = parts[4] + " " + parts[5]
                     val_str = parts[6]
